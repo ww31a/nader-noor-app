@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "title": "Ongoing Care & Support | noor",
+    "description": "Access discreet online healthcare, tailored treatment plans, and medical support through noor."
+  },
+  "trustItems": [
+    {"text": "2,000,000+ members treated", "icon": "/images/icons/Tablets.svg"},
+    {"text": "Free and discreet shipping", "icon": "/images/icons/local_shipping.svg"},
+    {"text": "100% online process", "icon": "/images/icons/assessment.svg"},
+    {"text": "No insurance required", "icon": "/images/icons/cancel.svg"}
+  ],
+  "hero": {
+    "headline": {
+      "line1": [
+        {"text": "Personalized", "accent": false},
+        {"text": "healthcare", "accent": true}
+      ],
+      "line2": [
+        {"text": "for", "accent": false},
+        {"text": "modern", "accent": true},
+        {"text": "women", "accent": false}
+      ]
+    },
+    "bullets": [
+      {"text": "Tailored treatment plans", "icon": "/images/{brand}/landing/icons/tick-icon.svg"},
+      {"text": "Ongoing medical support", "icon": "/images/{brand}/landing/icons/tick-icon.svg"},
+      {"text": "Online-first & discreet", "icon": "/images/{brand}/landing/icons/tick-icon.svg"}
+    ]
+  },
+  "treatments": [
+    {
+      "title": "Weight Loss",
+      "media": "pen",
+      "href": "/treatments/weight-loss",
+      "image": "/images/{brand}/landing/weightloss-pen.png"
+    },
+    {
+      "title": "Sexual Health",
+      "media": "bottle",
+      "href": "/treatments/sexual-health",
+      "image": "/images/{brand}/landing/sexualhealthbottle.png"
+    },
+    {
+      "title": "Hair Regrowth",
+      "media": "dropper",
+      "href": "/treatments/hair-loss",
+      "image": "/images/{brand}/landing/hairserum.png"
+    },
+    {
+      "title": "Mental Health",
+      "media": "tablets",
+      "href": "/treatments/mental-health",
+      "image": "/images/{brand}/landing/mentalhealthpills.png"
+    },
+    {
+      "title": "Skin Care",
+      "media": "pump",
+      "href": "/treatments/skin-care",
+      "image": "/images/{brand}/landing/skincareserum.png"
+    },
+    {
+      "title": "Labs",
+      "media": "kit",
+      "href": "/treatments/labs",
+      "image": "/images/{brand}/landing/labspills.png"
+    }
+  ],
+  "assurance": {
+    "title": "Better care for a healthier, happier you",
+    "items": [
+      {
+        "text": "SFDA-registered medications",
+        "icon": "/images/{brand}/landing/icons/verified.svg"
+      },
+      {
+        "text": "Licensed doctors",
+        "icon": "/images/{brand}/landing/icons/Diploma.svg"
+      },
+      {
+        "text": "PDPL compliant",
+        "icon": "/images/{brand}/landing/icons/sort.svg"
+      },
+      {
+        "text": "Discreet delivery",
+        "icon": "/images/{brand}/landing/icons/Box.svg"
+      },
+      {
+        "text": "100% online",
+        "icon": "/images/{brand}/landing/icons/history.svg"
+      }
+    ]
+  },
+  "steps": {
+    "label": "Steps",
+    "title": {
+      "before": "How",
+      "accent": "noor works"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "cta": "Begin Assessment",
+    "items": [
+      {
+        "number": "1",
+        "title": "Online Assessment",
+        "description": "Tell us about your health",
+        "image": "/images/{brand}/landing/landing_step1.png",
+        "imageFit": "contain"
+      },
+      {
+        "number": "2",
+        "title": "Free & Fast Delivery",
+        "description": "To your door, in discreet packaging",
+        "image": "/images/{brand}/landing/landing_step2.png",
+        "imageFit": "contain"
+      },
+      {
+        "number": "3",
+        "title": "Ongoing Care & Support",
+        "description": "To help you succeed",
+        "image": "/images/{brand}/landing/landing_step3.png",
+        "imageFit": "contain"
+      }
+    ]
+  },
+  "spotlight": {
+    "label": "Weight Loss",
+    "title": {
+      "before": "Access doctor-approved",
+      "accent": "weight loss treatments",
+      "after": "tailored to you"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "cards": [
+      {
+        "rating": "4.9 ★ Rating",
+        "title": "Build sustainable habits with medical guidance and support",
+        "cta": "Check Eligibility",
+        "dark": true
+      },
+      {
+        "title": "That supports long-term results",
+        "cta": "See If You Qualify",
+        "dark": false
+      }
+    ],
+    "track": {
+      "title": {
+        "before": "Track progress toward",
+        "accent": "healthier weight goals"
+      },
+      "description": "Achieve a weight-loss plan that is tailored to your individual needs and aims to make you feel good about your body.",
+      "cta": "See If You Qualify",
+      "assessmentCta": "Start Weight Loss Assessment",
+      "monthTracking": {
+        "label": "Month tracking",
+        "unit": "Steps",
+        "change": "18%",
+        "recommendation": "Recommendations for enhancing data lifecycle!"
+      },
+      "activities": [
+        {"label": "Walking", "status": "Good", "time": "01:48 pm"},
+        {"label": "Running", "status": "Perfect", "time": "09:36 pm"},
+        {"label": "Food & Dining", "status": "Mid-level", "time": null}
+      ]
+    }
+  },
+  "sexualHealth": {
+    "label": "Sexual Health",
+    "title": {
+      "before": "Better sex with fast-acting, long-lasting",
+      "accent": "noor"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "description": "Boost performance fast and enjoy longer-lasting confidence when it matters most.",
+    "cta": "See If You Qualify"
+  },
+  "liveLonger": {
+    "label": "Live Longer",
+    "title": {
+      "before": "A Smarter Way to Live",
+      "accent": "Longer and Healthier"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "cta": "Begin Assessment",
+    "cards": {
+      "message": {
+        "sender": "Inbox | Dr. Omar Hassan",
+        "text": "Hey Alex — I've reviewed your latest health data, and you're making strong progress. Your recovery and activity levels are trending in the right direction."
+      },
+      "weight": {
+        "label": "Weight Management",
+        "value": "60 kgs",
+        "change": "↓16%",
+        "description": "Stay on track with real-time health insights and measurable progress."
+      },
+      "protocol": {
+        "title": "Daily Health Protocol",
+        "tabs": ["Sleep", "Nutrition", "Recovery"],
+        "status": "Status: On Track",
+        "consistency": "Consistency: 92%",
+        "description": "Small daily habits that compound into a longer, healthier life."
+      }
+    }
+  },
+  "testimonials": {
+    "label": "Testimonials",
+    "icon": "/images/icons/step-red.svg",
+    "title": {
+      "before": "Real Stories from 10,000+ Personalized",
+      "accent": "Healthcare",
+      "after": "Experiences"
+    },
+    "cta": "Begin Assessment",
+    "items": [
+      {
+        "text": "This program is a game-changer! With the support of the clinicians, I've shed 5 kg in just six weeks and my energy levels are through the roof.",
+        "author": "Sara A.",
+        "dark": false
+      },
+      {
+        "text": "The hair loss treatment completely turned things around for me. After 3 months, my hair feels significantly thicker, and the daily shedding has finally stopped.",
+        "author": "Layla J.",
+        "dark": false
+      },
+      {
+        "text": "Finally feeling like myself again. Having structured, judgment-free mental health support accessible from home completely changed my daily routine and anxiety levels.",
+        "author": "Noura M.",
+        "dark": true
+      },
+      {
+        "text": "My stubborn adult acne cleared up within weeks of using my personalized skincare plan. The medical-grade ingredients made a difference when nothing else would.",
+        "author": "Reem L.",
+        "dark": true
+      }
+    ]
+  },
+  "keyInfo": {
+    "label": "Key Info",
+    "title": {
+      "accent": "Everything",
+      "after": "You need to know"
+    },
+    "articles": [
+      {
+        "title": "How long does minoxidil take to work?",
+        "cta": "Check Eligibility"
+      },
+      {"title": "Learn more about weight loss", "cta": "Check Eligibility"},
+      {
+        "title": "Are weight loss drugs covered by insurance?",
+        "cta": "Check Eligibility"
+      }
+    ],
+    "topics": [
+      {"label": "Hormonal Imbalance", "href": "/treatments/sexual-health"},
+      {"label": "Menstrual Health", "href": "/treatments/sexual-health"},
+      {"label": "Low Libido", "href": "/treatments/sexual-health"},
+      {"label": "Female Hair Thinning", "href": "/treatments/hair-loss"},
+      {"label": "PCOS Support", "href": "/treatments/sexual-health"},
+      {"label": "Sexual health", "href": "/treatments/sexual-health"},
+      {"label": "Hormone Balance", "href": "/treatments/sexual-health"},
+      {"label": "Hair regrowth", "href": "/treatments/hair-loss"},
+      {"label": "& more", "href": "/treatments", "isMore": true}
+    ],
+    "allAreas": "All areas"
+  },
+  "leadMagnet": {
+    "label": "Simple tips",
+    "icon": "/images/icons/step-red.svg",
+    "title": {
+      "accent": "Get the Free",
+      "after": "Guide to Healthy Weight Management"
+    },
+    "description": "Clinician-reviewed guidance to support sustainable weight management.",
+    "form": {
+      "placeholder": "Email",
+      "submit": "Send a Request"
+    },
+    "skillsBoard": {
+      "title": "Skills board",
+      "titleSuffix": "(Gn)",
+      "workout": "Workout (GYM)",
+      "sleep": "Sleep (8h)",
+      "diet": "Diet (9h)"
+    }
+  }
+}

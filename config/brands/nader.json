@@ -1,0 +1,12 @@
+{
+  "slug": "nader",
+  "name": "nader",
+  "gender": "male",
+  "logo": "/logos/nader.svg",
+  "colors": {
+    "bg": "#0a1128",
+    "bgGradientEnd": "#dfe8f5",
+    "accent": "#6b9bd8",
+    "text": "#ffffff"
+  }
+}

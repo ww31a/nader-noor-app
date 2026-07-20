@@ -1,0 +1,12 @@
+{
+  "slug": "noor",
+  "name": "noor",
+  "gender": "female",
+  "logo": "/logos/noor.svg",
+  "colors": {
+    "bg": "#160414",
+    "bgGradientEnd": "#fdf5f8",
+    "accent": "#e8a8c4",
+    "text": "#ffffff"
+  }
+}

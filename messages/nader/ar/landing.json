@@ -1,0 +1,341 @@
+{
+  "meta": {
+    "title": "نادر | رعاية صحية مخصصة للرجل المعاصر",
+    "description": "احصل على رعاية صحية سرية عبر الإنترنت، وخطط علاجية مخصصة، ودعم طبي مستمر من خلال منصة نادر."
+  },
+  "theme": {
+    "color": "var(--color-accent)"
+  },
+  "trustItems": [
+    {
+      "text": "تم علاج أكثر من 2,000,000 عضو",
+      "icon": "/images/icons/Tablets.svg"
+    },
+    {
+      "text": "شحن مجاني وسري",
+      "icon": "/images/icons/local_shipping.svg"
+    },
+    {
+      "text": "عملية إلكترونية بالكامل 100%",
+      "icon": "/images/icons/assessment.svg"
+    },
+    {
+      "text": "لا نتطلب تأمين صحي",
+      "icon": "/images/icons/cancel.svg"
+    }
+  ],
+  "hero": {
+    "headline": {
+      "line1": [
+        {"text": "رعاية صحية", "accent": false},
+        {"text": "مخصصة", "accent": true}
+      ],
+      "line2": [
+        {"text": "للرجل", "accent": false},
+        {"text": "المعاصر", "accent": true}
+      ]
+    },
+    "bullets": [
+      {
+        "text": "خطط علاجية مخصصة لكل حالة",
+        "icon": "/images/{brand}/landing/icons/tick-icon.svg"
+      },
+      {
+        "text": "دعم طبي مستمر",
+        "icon": "/images/{brand}/landing/icons/tick-icon.svg"
+      },
+      {
+        "text": "أولوية رقمية وسرية بالكامل",
+        "icon": "/images/{brand}/landing/icons/tick-icon.svg"
+      }
+    ]
+  },
+  "treatments": [
+    {
+      "title": {
+        "parts": [
+          {"text": "إنقاص", "accent": false},
+          {"text": "الوزن", "accent": true}
+        ]
+      },
+      "media": "pen",
+      "href": "/treatments/weight-loss",
+      "image": "/images/{brand}/landing/weightloss-pen.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "الصحة", "accent": false},
+          {"text": "الجنسية", "accent": true}
+        ]
+      },
+      "media": "bottle",
+      "href": "/treatments/sexual-health",
+      "image": "/images/{brand}/landing/sexualhealthbottle.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "إنبات", "accent": false},
+          {"text": "الشعر", "accent": true}
+        ]
+      },
+      "media": "dropper",
+      "href": "/treatments/hair-loss",
+      "image": "/images/{brand}/landing/hairserum.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "الصحة", "accent": false},
+          {"text": "النفسية", "accent": true}
+        ]
+      },
+      "media": "tablets",
+      "href": "/treatments/mental-health",
+      "image": "/images/{brand}/landing/mentalhealthpills.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "العناية", "accent": false},
+          {"text": "بالبشرة", "accent": true}
+        ]
+      },
+      "media": "pump",
+      "href": "/treatments/skin-care",
+      "image": "/images/{brand}/landing/skincareserum.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "التحاليل", "accent": true},
+          {"text": "المخبرية", "accent": false}
+        ]
+      },
+      "media": "kit",
+      "href": "/treatments/labs",
+      "image": "/images/{brand}/landing/labspills.png"
+    }
+  ],
+  "assurance": {
+    "title": "رعاية أفضل لحياة أكثر صحة وسعادة",
+    "items": [
+      {
+        "text": "أدوية مسجلة لدى هيئة الغذاء والدواء (SFDA)",
+        "icon": "/images/{brand}/landing/icons/verified.svg"
+      },
+      {
+        "text": "أطباء مرخصون",
+        "icon": "/images/{brand}/landing/icons/Diploma.svg"
+      },
+      {
+        "text": "متوافق مع PDPL",
+        "icon": "/images/{brand}/landing/icons/sort.svg"
+      },
+      {
+        "text": "توصيل سري",
+        "icon": "/images/{brand}/landing/icons/Box.svg"
+      },
+      {
+        "text": "إلكتروني بالكامل 100%",
+        "icon": "/images/{brand}/landing/icons/history.svg"
+      }
+    ]
+  },
+  "steps": {
+    "label": "الخطوات",
+    "icon": "/images/{brand}/landing/icons/steps.svg",
+    "title": {
+      "before": "كيف",
+      "accent": "يعمل نادر"
+    },
+    "cta": "ابدأ التقييم",
+    "items": [
+      {
+        "number": "1",
+        "title": "التقييم عبر الإنترنت",
+        "description": "أخبرنا عن حالتك الصحية",
+        "image": "/images/{brand}/landing/landing_step1_ar.png"
+      },
+      {
+        "number": "2",
+        "title": "توصيل مجاني وسريع",
+        "description": "إلى بابك، في تغليف سري",
+        "image": "/images/{brand}/landing/landing_step2.png"
+      },
+      {
+        "number": "3",
+        "title": "رعاية ودعم مستمر",
+        "description": "لمساعدتك على النجاح",
+        "image": "/images/{brand}/landing/landing_step3_ar.png"
+      }
+    ]
+  },
+  "doctorsSection": {
+    "icon": "/images/{brand}/landing/icons/steps.svg"
+  },
+  "faqSection": {
+    "icon": "/images/{brand}/landing/icons/step-red.svg"
+  },
+  "spotlight": {
+    "label": "إنقاص الوزن",
+    "title": {
+      "before": "احصل على علاجات لإنقاص الوزن",
+      "accent": "معتمدة من الأطباء",
+      "after": "ومصممة خصيصاً لك"
+    },
+    "cards": [
+      {
+        "rating": "تقييم 4.9 ★",
+        "title": "ابنِ عادات مستدامة بتوجيه ودعم طبي",
+        "cta": "تحقق من أهليتك",
+        "dark": true
+      },
+      {
+        "title": "يدعم نتائج طويلة الأمد",
+        "cta": "اكتشف ما إذا كنت مؤهلاً",
+        "dark": false
+      }
+    ],
+    "track": {
+      "title": {
+        "before": "تابع تقدمك نحو",
+        "accent": "أهداف وزن صحي"
+      },
+      "description": "احصل على خطة إنقاص وزن مصممة وفق احتياجاتك الفردية، وتهدف إلى مساعدتك على الشعور بالرضا عن جسمك.",
+      "cta": "اكتشف ما إذا كنت مؤهلاً",
+      "assessmentCta": "ابدأ تقييم إنقاص الوزن",
+      "monthTracking": {
+        "label": "التتبع الشهري",
+        "unit": "/خطوة",
+        "change": "18%",
+        "recommendation": "توصيات لتحسين دورة حياة بياناتك!"
+      },
+      "activities": [
+        {"label": "المشي", "status": "جيد", "time": "01:48 م"},
+        {"label": "الجري", "status": "ممتاز", "time": "09:36 م"},
+        {"label": "الطعام والشراب", "status": "متوسط", "time": null}
+      ]
+    }
+  },
+  "sexualHealth": {
+    "label": "الصحة الجنسية",
+    "title": {
+      "before": "حياة أفضل مع حلول سريعة المفعول وطويلة الأمد من",
+      "accent": "نادر"
+    },
+    "description": "عزّز الأداء بسرعة واستمتع بثقة تدوم عندما تحتاج إليها.",
+    "cta": "اكتشف ما إذا كنت مؤهلاً"
+  },
+  "liveLonger": {
+    "label": "عِش أطول",
+    "title": {
+      "before": "طريقة أذكى للعيش",
+      "accent": "أطول وأكثر صحة"
+    },
+    "cta": "ابدأ التقييم",
+    "cards": {
+      "message": {
+        "sender": "البريد الوارد | د. عمر حسن",
+        "text": "مرحباً أليكس — لقد راجعت أحدث بياناتك الصحية، وأنت تحقق تقدماً قوياً. يتجه التعافي ومستويات النشاط لديك في الاتجاه الصحيح."
+      },
+      "weight": {
+        "label": "إدارة الوزن",
+        "value": "76 كجم",
+        "change": "↓16%",
+        "description": "ابقَ على المسار الصحيح مع رؤى صحية لحظية وتقدم ملموس."
+      },
+      "protocol": {
+        "title": "الروتين الصحي اليومي",
+        "tabs": ["النوم", "التغذية", "التعافي"],
+        "status": "الحالة: على المسار الصحيح",
+        "consistency": "الالتزام: 92%",
+        "description": "عادات يومية صغيرة تتراكم لتمنحك حياة أطول وأكثر صحة."
+      }
+    }
+  },
+  "testimonials": {
+    "label": "التجارب",
+    "title": {
+      "before": "قصص حقيقية من أكثر من 10,000 تجربة",
+      "accent": "رعاية صحية",
+      "after": "مخصصة"
+    },
+    "cta": "ابدأ التقييم",
+    "items": [
+      {
+        "text": "هذا البرنامج غيّر حياتي بالكامل! بدعم من الأطباء، خسرت 5 كيلوغرامات خلال ستة أسابيع فقط، وأصبحت طاقتي في أعلى مستوياتها.",
+        "author": "عمر أ.",
+        "dark": false
+      },
+      {
+        "text": "كنت متشككاً، لكن بعد شهر واحد فقط من البرنامج، خسرت 10 كيلوغرامات وأصبحت أكثر ثقة من أي وقت مضى. النهج المخصص يعمل حقاً!",
+        "author": "حمد ج.",
+        "dark": false
+      },
+      {
+        "text": "أخيراً برنامج يحقق نتائج فعلية! خسرت 8 كيلوغرامات خلال شهرين. أشعر أنني أخيراً على الطريق نحو حياة أكثر صحة وسعادة.",
+        "author": "زين م.",
+        "dark": true
+      },
+      {
+        "text": "عانيت مع وزني لسنوات، لكن هذا البرنامج كان بمثابة المنقذ. خسرت 12 كيلوغراماً خلال 6 أسابيع وأشعر بتحسن رائع!",
+        "author": "جاويد ل.",
+        "dark": true
+      }
+    ]
+  },
+  "keyInfo": {
+    "label": "معلومات مهمة",
+    "title": {
+      "accent": "كل ما",
+      "after": "تحتاج إلى معرفته"
+    },
+    "articles": [
+      {
+        "title": "كم من الوقت يستغرق المينوكسيديل ليعمل؟",
+        "cta": "تحقق من أهليتك"
+      },
+      {
+        "title": "تعرّف على المزيد حول إنقاص الوزن",
+        "cta": "تحقق من أهليتك"
+      },
+      {
+        "title": "هل أدوية إنقاص الوزن مغطاة بالتأمين؟",
+        "cta": "تحقق من أهليتك"
+      }
+    ],
+    "topics": [
+      {"label": "ضعف الانتصاب", "href": "/treatments/sexual-health"},
+      {"label": "تأخر القذف", "href": "/treatments/sexual-health"},
+      {"label": "انخفاض التستوستيرون", "href": "/treatments/sexual-health"},
+      {"label": "الصلع الوراثي الذكوري", "href": "/treatments/hair-loss"},
+      {"label": "سرعة القذف", "href": "/treatments/sexual-health"},
+      {"label": "الصحة الجنسية", "href": "/treatments/sexual-health"},
+      {"label": "التستوستيرون", "href": "/treatments/sexual-health"},
+      {"label": "إنبات الشعر", "href": "/treatments/hair-loss"},
+      {"label": "والمزيد", "href": "/treatments", "isMore": true}
+    ],
+    "allAreas": "جميع المجالات"
+  },
+  "leadMagnet": {
+    "label": "نصائح بسيطة",
+    "title": {
+      "accent": "احصل على الدليل المجاني",
+      "after": "لإدارة الوزن الصحي"
+    },
+    "description": "إرشادات مراجعة من قبل أطباء لدعم إدارة الوزن بشكل مستدام.",
+    "form": {
+      "placeholder": "البريد الإلكتروني",
+      "submit": "أرسل طلباً"
+    },
+    "skillsBoard": {
+      "title": "لوحة المهارات",
+      "titleSuffix": "(عام)",
+      "workout": "التمارين (نادي رياضي)",
+      "sleep": "النوم (8 ساعات)",
+      "diet": "النظام الغذائي (9 ساعات)"
+    }
+  }
+}

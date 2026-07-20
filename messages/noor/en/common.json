@@ -1,0 +1,166 @@
+{
+  "brand": {
+    "name": "noor"
+  },
+  "actions": {
+    "beginAssessment": "Begin Assessment",
+    "exploreTreatments": "Explore All Treatments",
+    "login": "Login",
+    "openMenu": "Open menu",
+    "readMore": "Read More",
+    "checkEligibility": "Check Eligibility"
+  },
+  "routes": {
+    "assessment": "/assessment",
+    "login": "/login",
+    "treatments": "/treatments",
+    "howItWorks": "/how-it-works",
+    "about": "/about",
+    "help": "/help",
+    "contact": "/contact"
+  },
+  "menu": {
+    "explore": "Explore",
+    "howItWorks": "How it works",
+    "about": "About",
+    "help": "Help",
+    "contact": "Contact"
+  },
+  "nav": [
+    {"label": "Weight Loss", "href": "/treatments/weight-loss"},
+    {"label": "Sexual Health", "href": "/treatments/sexual-health"},
+    {"label": "Mental Health", "href": "/treatments/mental-health"},
+    {"label": "Hair Loss", "href": "/treatments/hair-loss"},
+    {"label": "Skin Care", "href": "/treatments/skin-care"},
+    {"label": "Labs", "href": "/treatments/labs"}
+  ],
+  "partners": {
+    "title": "Trusted by leading health and technology partners"
+  },
+  "doctors": {
+    "label": "Live Longer",
+    "icon": "/images/icons/step-red.svg",
+    "title": {
+      "before": "Meet the",
+      "accent": "Doctors"
+    },
+    "cta": "Book an appointment",
+    "items": [
+      {
+        "name": "Dr. Amal Al-Sabti, MD",
+        "specialty": "General Practitioner",
+        "scfhs": "1156284",
+        "image": "/images/{brand}/doctor1.png"
+      },
+      {
+        "name": "Dr. Nourah Al-Qahtani, MD",
+        "specialty": "Dermatologist",
+        "scfhs": "1298347",
+        "image": "/images/{brand}/doctor2.png"
+      },
+      {
+        "name": "Dr. Hind Al-Harbi, MD",
+        "specialty": "Endocrinologist",
+        "scfhs": "1073519",
+        "image": "/images/{brand}/doctor3.png"
+      },
+      {
+        "name": "Dr. Reema Al-Rashid, MD",
+        "specialty": "Gynecologist",
+        "scfhs": "1214763",
+        "image": "/images/{brand}/doctor4.png"
+      },
+      {
+        "name": "Dr. Lubna Al-Dosari, MD",
+        "specialty": "Cardiology Specialist",
+        "scfhs": "1342198",
+        "image": "/images/{brand}/doctor5.png"
+      },
+      {
+        "name": "Dr. Sara Al-Zahrani, MD",
+        "specialty": "Trichologist",
+        "scfhs": "1089452",
+        "image": "/images/{brand}/doctor6.png"
+      },
+      {
+        "name": "Dr. Dalal Al-Shammari, MD",
+        "specialty": "Internal Medicine",
+        "scfhs": "1256730",
+        "image": "/images/{brand}/doctor1.png"
+      },
+      {
+        "name": "Dr. Maha Al-Malki, MD",
+        "specialty": "General Practitioner",
+        "scfhs": "1198624",
+        "image": "/images/{brand}/doctor1.png"
+      },
+      {
+        "name": "Dr. Aisha Al-Ghamdi, MD",
+        "specialty": "Nutrition & Metabolic Health",
+        "scfhs": "1327845",
+        "image": "/images/{brand}/doctor1.png"
+      },
+      {
+        "name": "Dr. Wafa Al-Otaibi, MD",
+        "specialty": "Dermatologist",
+        "scfhs": "1063291",
+        "image": "/images/{brand}/doctor1.png"
+      }
+    ]
+  },
+  "faqs": {
+    "label": "FAQs",
+    "icon": "/images/icons/step-red.svg",
+    "title": {
+      "before": "Frequently Asked",
+      "accent": "Questions"
+    },
+    "more": {
+      "text": "Have more questions? We’ve got answers.",
+      "cta": "See all FAQs"
+    },
+    "items": [
+      {
+        "question": "What is noor?",
+        "answer": "noor is an online medical care platform that connects you with licensed clinicians for evaluation, treatment, and follow-up care—without the need for in-person visits."
+      },
+      {
+        "question": "Do I need any technical skills to use noor?",
+        "answer": "Not at all. If you can fill out an online form or open a message layout on your phone, you are ready to use our system securely."
+      },
+      {
+        "question": "Can I receive treatment for my condition online?",
+        "answer": "Yes, for many routine wellness conditions, licensed physicians can safely evaluate and prescribe medical protocols online."
+      },
+      {
+        "question": "Is there a cost to start?",
+        "answer": "Your initial medical assessment or onboarding may carry specific treatment setup fees depending on chosen subscription models."
+      },
+      {
+        "question": "How is my personal and medical data protected?",
+        "answer": "We strictly process all health parameters using top-tier encryption protocols conforming perfectly with local PDPL policies."
+      },
+      {
+        "question": "Who reviews my information?",
+        "answer": "Every online clinical assessment is manually verified and certified by our group of licensed domestic health doctors."
+      }
+    ]
+  },
+  "trustBanner": {
+    "ratingText": "4.9 out of 5",
+    "features": [
+      {
+        "title": "SFDA Approved",
+        "desc": "All medications are SFDA-regulated"
+      },
+      {
+        "title": "Licensed Doctors",
+        "desc": "Saudi-licensed physicians"
+      },
+      {
+        "title": "100% Discreet",
+        "desc": "Unmarked packaging & billing"
+      }
+    ]
+  }
+}

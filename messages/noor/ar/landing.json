@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "title": "نور | رعاية صحية مخصصة للمرأة العصرية",
+    "description": "احصلي على رعاية صحية سرية عبر الإنترنت، وخطط علاجية مخصصة، ودعم طبي مستمر من خلال منصة نور."
+  },
+  "theme": {
+    "color": "var(--color-accent)"
+  },
+  "trustItems": [
+    {
+      "text": "تم علاج أكثر من 2,000,000 عضو",
+      "icon": "/images/icons/Tablets.svg"
+    },
+    {
+      "text": "شحن مجاني وسري",
+      "icon": "/images/icons/local_shipping.svg"
+    },
+    {
+      "text": "عملية إلكترونية بالكامل 100%",
+      "icon": "/images/icons/assessment.svg"
+    },
+    {
+      "text": "لا نتطلب تأمين صحي",
+      "icon": "/images/icons/cancel.svg"
+    }
+  ],
+  "hero": {
+    "headline": {
+      "line1": [
+        {"text": "رعاية صحية", "accent": false},
+        {"text": "مخصصة", "accent": true}
+      ],
+      "line2": [
+        {"text": "للنساء", "accent": false},
+        {"text": "العصريات", "accent": true}
+      ]
+    },
+    "bullets": [
+      {
+        "text": "خطط علاجية مخصصة لكل حالة",
+        "icon": "/images/{brand}/landing/icons/tick-icon.svg"
+      },
+      {
+        "text": "دعم طبي مستمر",
+        "icon": "/images/{brand}/landing/icons/tick-icon.svg"
+      },
+      {
+        "text": "أولوية رقمية وسرية بالكامل",
+        "icon": "/images/{brand}/landing/icons/tick-icon.svg"
+      }
+    ]
+  },
+  "treatments": [
+    {
+      "title": {
+        "parts": [
+          {"text": "إنقاص", "accent": false},
+          {"text": "الوزن", "accent": true}
+        ]
+      },
+      "media": "pen",
+      "href": "/treatments/weight-loss",
+      "image": "/images/{brand}/landing/weightloss-pen.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "الصحة", "accent": false},
+          {"text": "الجنسية", "accent": true}
+        ]
+      },
+      "media": "bottle",
+      "href": "/treatments/sexual-health",
+      "image": "/images/{brand}/landing/sexualhealthbottle.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "إنبات", "accent": false},
+          {"text": "الشعر", "accent": true}
+        ]
+      },
+      "media": "dropper",
+      "href": "/treatments/hair-loss",
+      "image": "/images/{brand}/landing/hairserum.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "الصحة", "accent": false},
+          {"text": "النفسية", "accent": true}
+        ]
+      },
+      "media": "tablets",
+      "href": "/treatments/mental-health",
+      "image": "/images/{brand}/landing/mentalhealthpills.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "العناية", "accent": false},
+          {"text": "بالبشرة", "accent": true}
+        ]
+      },
+      "media": "pump",
+      "href": "/treatments/skin-care",
+      "image": "/images/{brand}/landing/skincareserum.png"
+    },
+    {
+      "title": {
+        "parts": [
+          {"text": "التحاليل", "accent": true},
+          {"text": "المخبرية", "accent": false}
+        ]
+      },
+      "media": "kit",
+      "href": "/treatments/labs",
+      "image": "/images/{brand}/landing/labspills.png"
+    }
+  ],
+  "assurance": {
+    "title": "رعاية أفضل لحياة أكثر صحة وسعادة",
+    "items": [
+      {
+        "text": "أدوية مسجلة لدى هيئة الغذاء والدواء (SFDA)",
+        "icon": "/images/{brand}/landing/icons/verified.svg"
+      },
+      {
+        "text": "أطباء مرخصون",
+        "icon": "/images/{brand}/landing/icons/Diploma.svg"
+      },
+      {
+        "text": "متوافق مع PDPL",
+        "icon": "/images/{brand}/landing/icons/sort.svg"
+      },
+      {
+        "text": "توصيل سري",
+        "icon": "/images/{brand}/landing/icons/Box.svg"
+      },
+      {
+        "text": "إلكتروني بالكامل 100%",
+        "icon": "/images/{brand}/landing/icons/history.svg"
+      }
+    ]
+  },
+  "steps": {
+    "label": "الخطوات",
+    "title": {
+      "before": "كيف",
+      "accent": "يعمل نور"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "cta": "ابدأ التقييم",
+    "items": [
+      {
+        "number": "1",
+        "title": "التقييم عبر الإنترنت",
+        "description": "أخبرنا عن حالتك الصحية",
+        "image": "/images/{brand}/landing/landing_step1_ar.png",
+        "imageFit": "contain"
+      },
+      {
+        "number": "2",
+        "title": "توصيل مجاني وسريع",
+        "description": "إلى بابك، في تغليف سري",
+        "image": "/images/{brand}/landing/landing_step2.png",
+        "imageFit": "contain"
+      },
+      {
+        "number": "3",
+        "title": "رعاية ودعم مستمر",
+        "description": "لمساعدتك على النجاح",
+        "image": "/images/{brand}/landing/landing_step3_ar.png",
+        "imageFit": "contain"
+      }
+    ]
+  },
+  "spotlight": {
+    "label": "إنقاص الوزن",
+    "title": {
+      "before": "احصلي على علاجات لإنقاص الوزن",
+      "accent": "معتمدة من الأطباء",
+      "after": "ومصممة خصيصاً لكِ"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "cards": [
+      {
+        "rating": "تقييم 4.9 ★",
+        "title": "ابنِ عادات مستدامة بتوجيه ودعم طبي",
+        "cta": "تحقق من أهليتك",
+        "dark": true
+      },
+      {
+        "title": "يدعم نتائج طويلة الأمد",
+        "cta": "اكتشف ما إذا كنت مؤهلة",
+        "dark": false
+      }
+    ],
+    "track": {
+      "title": {
+        "before": "تابعي تقدمك نحو",
+        "accent": "أهداف وزن صحي"
+      },
+      "description": "احصلي على خطة إنقاص وزن مصممة وفق احتياجاتك الفردية، وتهدف إلى مساعدتك على الشعور بالرضا عن جسمك.",
+      "cta": "اكتشفي ما إذا كنت مؤهلة",
+      "assessmentCta": "ابدئي تقييم إنقاص الوزن",
+      "monthTracking": {
+        "label": "التتبع الشهري",
+        "unit": "خطوة",
+        "change": "18%",
+        "recommendation": "توصيات لتحسين دورة حياة بياناتك!"
+      },
+      "activities": [
+        {"label": "المشي", "status": "جيد", "time": "01:48 م"},
+        {"label": "الجري", "status": "ممتاز", "time": "09:36 م"},
+        {"label": "الطعام والشراب", "status": "متوسط", "time": null}
+      ]
+    }
+  },
+  "sexualHealth": {
+    "label": "الصحة الجنسية",
+    "title": {
+      "before": "حياة أفضل مع حلول سريعة المفعول وطويلة الأمد من",
+      "accent": "نور"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "description": "عزّزي ثقتك واستمتعي بحياة متوازنة عندما تحتاجين إليها.",
+    "cta": "اكتشفي ما إذا كنت مؤهلة"
+  },
+  "liveLonger": {
+    "label": "عِيشي أطول",
+    "title": {
+      "before": "طريقة أذكى للعيش",
+      "accent": "أطول وأكثر صحة"
+    },
+    "icon": "/images/icons/step-red.svg",
+    "cta": "ابدأ التقييم",
+    "cards": {
+      "message": {
+        "sender": "البريد الوارد | د. عمر حسن",
+        "text": "مرحباً سارة — لقد راجعت أحدث بياناتك الصحية، وأنتِ تحققين تقدماً قوياً. يتجه التعافي ومستويات النشاط لديك في الاتجاه الصحيح."
+      },
+      "weight": {
+        "label": "إدارة الوزن",
+        "value": "76 كجم",
+        "change": "↓16%",
+        "description": "ابقي على المسار الصحيح مع رؤى صحية لحظية وتقدم ملموس."
+      },
+      "protocol": {
+        "title": "الروتين الصحي اليومي",
+        "tabs": ["النوم", "التغذية", "التعافي"],
+        "status": "الحالة: على المسار الصحيح",
+        "consistency": "الالتزام: 92%",
+        "description": "عادت يومية صغيرة تتراكم لتمنحك حياة أطول وأكثر صحة."
+      }
+    }
+  },
+  "testimonials": {
+    "label": "التجارب",
+    "icon": "/images/icons/step-red.svg",
+    "title": {
+      "before": "قصص حقيقية من أكثر من 10,000 تجربة",
+      "accent": "رعاية صحية",
+      "after": "مخصصة"
+    },
+    "cta": "ابدأ التقييم",
+    "items": [
+      {
+        "text": "هذا البرنامج غير مسار حياتي بالكامل! بدعم من الأخصائيين، خسرت 5 كجم في ستة أسابيع فقط وطاقتي أصبحت في أعلى مستوياتها.",
+        "author": "سارة أ.",
+        "dark": false
+      },
+      {
+        "text": "علاج تساقط الشعر غير شعري تماماً. بعد 3 أشهر، أصبح شعري أكثر كثافة بشكل ملحوظ، وتوقف التساقط اليومي أخيراً.",
+        "author": "ليلى ج.",
+        "dark": false
+      },
+      {
+        "text": "أخيراً عدت لطبيعتي مجدداً. الحصول على دعم للصحة النفسية بشكل منظم وبخصوصية تامة من المنزل غير روتيني اليومي ومستويات القلق لدي.",
+        "author": "نورة م.",
+        "dark": true
+      },
+      {
+        "text": "حب الشباب العنيد اختفى تماماً خلال أسابيع من استخدام خطة العناية بالبشرة المخصصة لي. المكونات الطبية صنعت الفارق عندما فشل كل شيء آخر.",
+        "author": "ريم ل.",
+        "dark": true
+      }
+    ]
+  },
+  "keyInfo": {
+    "label": "معلومات مهمة",
+    "title": {
+      "accent": "كل ما",
+      "after": "تحتاجين إلى معرفته"
+    },
+    "articles": [
+      {
+        "title": "كم من الوقت يستغرق المينوكسيديل ليعمل؟",
+        "cta": "تحقق من أهليتك"
+      },
+      {
+        "title": "تعرّفي على المزيد حول إنقاص الوزن",
+        "cta": "تحقق من أهليتك"
+      },
+      {
+        "title": "هل أدوية إنقاص الوزن مغطاة بالتأمين؟",
+        "cta": "تحقق من أهليتك"
+      }
+    ],
+    "topics": [
+      {"label": "اختلال الهرمونات", "href": "/treatments/sexual-health"},
+      {"label": "الصحة النسائية", "href": "/treatments/sexual-health"},
+      {"label": "انخفاض الرغبة الجنسية", "href": "/treatments/sexual-health"},
+      {"label": "تساقط الشعر لدى النساء", "href": "/treatments/hair-loss"},
+      {"label": "متلازمة تكيس المبايض", "href": "/treatments/sexual-health"},
+      {"label": "الصحة الجنسية", "href": "/treatments/sexual-health"},
+      {"label": "توازن الهرمونات", "href": "/treatments/sexual-health"},
+      {"label": "إنبات الشعر", "href": "/treatments/hair-loss"},
+      {"label": "والمزيد", "href": "/treatments", "isMore": true}
+    ],
+    "allAreas": "جميع المجالات"
+  },
+  "leadMagnet": {
+    "label": "نصائح بسيطة",
+    "icon": "/images/icons/step-red.svg",
+    "title": {
+      "accent": "احصلي على الدليل المجاني",
+      "after": "لإدارة الوزن الصحي"
+    },
+    "description": "إرشادات مراجعة من قبل أطباء لدعم إدارة الوزن بشكل مستدام.",
+    "form": {
+      "placeholder": "البريد الإلكتروني",
+      "submit": "أرسل طلباً"
+    },
+    "skillsBoard": {
+      "title": "لوحة المهارات",
+      "titleSuffix": "(عام)",
+      "workout": "التمارين (نادي رياضي)",
+      "sleep": "النوم (8 ساعات)",
+      "diet": "النظام الغذائي (9 ساعات)"
+    }
+  }
+}

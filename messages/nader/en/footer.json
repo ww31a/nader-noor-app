@@ -1,0 +1,82 @@
+{
+  "intro": "Access online medical care designed around your needs. Complete assessments, connect with licensed clinicians, and manage your care securely all from one platform.",
+  "moreTitle": "More about nader",
+  "copyright": "© 2026 nader. All rights reserved.",
+  "crNumber": "Commercial Registration No: [Insert CR Number]",
+  "sfdaLicense": "SFDA / MOH Licensing No: [Insert License Number]",
+  "vatNumber": "VAT Registration No: [Insert VAT Number]",
+  "legalLinks": [
+    "Terms & Conditions",
+    "Privacy Policy",
+    "Return & Refund",
+    "Telehealth Informed Consent",
+    "Medical Disclaimer",
+    "Help Centre"
+  ],
+  "socials": ["f", "x", "ig", "in"],
+  "groups": [
+    {
+      "title": "Treatments",
+      "links": [
+        "Weight Management",
+        "Erectile Dysfunction",
+        "Premature Ejaculation",
+        "Hair Loss Prevention",
+        "Mental Health Support",
+        "General Medical Solutions"
+      ]
+    },
+    {
+      "title": "Explore",
+      "links": [
+        "GLP-1 Medical Program",
+        "Weight Loss Solutions",
+        "Men's Sexual Health",
+        "Performance Management",
+        "Custom Clinical Formulas",
+        "Hormone & Diagnostics",
+        "Hair Restoration",
+        "See All Mental Health",
+        "See All Medications"
+      ]
+    },
+    {
+      "title": "nader",
+      "links": ["About Us", "Contact Us", "How It Works", "Medical Experts", "FAQ", "Clinical Blog"]
+    },
+    {
+      "title": "Learn",
+      "links": [
+        "Transparent Pricing",
+        "Insurance Info",
+        "Clinical Quality Standards",
+        "Sexual Health Insights",
+        "Hormonal Health Science",
+        "Hair Care Analytics"
+      ]
+    },
+    {
+      "title": "Get Support For",
+      "links": [
+        "Maintaining Sexual Performance",
+        "Enhancing Intimacy Wellness",
+        "Receding Hairline Management",
+        "Overall Hair Thinning",
+        "Thinning at the Crown",
+        "Preventative Hair Protocols",
+        "Anxiety Relief",
+        "Stress & Burnout Management",
+        "Depression Care",
+        "Sleep Quality Improvement"
+      ]
+    },
+    {
+      "title": "Therapeutic Areas",
+      "links": [
+        "Escitalopram Solutions",
+        "Bupropion Options",
+        "Sertraline Options"
+      ]
+    }
+  ]
+}
