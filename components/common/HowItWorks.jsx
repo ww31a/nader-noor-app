@@ -1,10 +1,16 @@
+'use client'
+
+import React from 'react'
 import {Button} from '@/components/ui/button'
 import {localizedPath} from '@/lib/i18n/routing'
-import Image from 'next/image' // Swapped to Next.js Image for better rendering controls
+import Image from 'next/image'
 
-function VerticalConnector() {
+function VerticalConnector({stagger}) {
   return (
-    <div className="absolute left-0 rtl:right-0 rtl:left-auto w-9 top-9 bottom-0 flex justify-center lg:hidden z-0 pointer-events-none">
+    <div
+      className="absolute left-0 rtl:right-0 rtl:left-auto w-9 top-9 bottom-0 flex justify-center md:hidden z-0 pointer-events-none connector-v"
+      style={{'--stagger': stagger}}
+    >
       <svg className="w-4 h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arrowhead-v" markerWidth="10" markerHeight="10" refX="4" refY="3" orient="90">
@@ -36,28 +42,84 @@ function VerticalConnector() {
 
 function StepBadge({number}) {
   return (
-    <div className="inline-flex size-9 items-center justify-center rounded-full bg-[var(--theme-accent)] text-white text-sm shadow-sm shrink-0 z-10 relative">
+    <div className="inline-flex size-9 items-center justify-center rounded-full bg-[var(--theme-accent)] text-white text-sm shadow-sm shrink-0 z-10 relative step-badge-pop">
       {number}
     </div>
   )
 }
 
+function StepVideo({src, className}) {
+  const videoRef = React.useRef(null)
+  const [inView, setInView] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      {rootMargin: '0px 0px -20% 0px', threshold: 0.4}
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  React.useEffect(() => {
+    if (inView && videoRef.current) {
+      videoRef.current.playbackRate = 0.6
+      videoRef.current.play().catch(() => {})
+    }
+  }, [inView])
+
+  return <video ref={videoRef} src={src} muted playsInline preload="auto" className={className} />
+}
+
 export function HowItWorks({steps, locale, cta, themeColor = '#D8B0A8', customIcon}) {
+  const sectionRef = React.useRef(null)
+  const [inView, setInView] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      {rootMargin: '0px 0px -10% 0px', threshold: 0.35}
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   if (!steps || !steps.items) return null
 
   const itemCount = steps.items.length
 
   const gridConfig =
     {
-      3: 'lg:grid-cols-3',
-      4: 'lg:grid-cols-4',
-      5: 'lg:grid-cols-5',
-    }[itemCount] || 'lg:grid-cols-3'
+      3: 'md:grid-cols-3',
+      4: 'md:grid-cols-4',
+      5: 'md:grid-cols-5',
+    }[itemCount] || 'md:grid-cols-3'
 
   return (
-    <section className="py-20 sm:py-24 bg-white" style={{'--theme-accent': themeColor}}>
+    <section
+      ref={sectionRef}
+      className={`py-20 sm:py-24 bg-white ${inView ? 'in-view' : ''}`}
+      style={{'--theme-accent': themeColor}}
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Header Label */}
         <div className="text-center mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 mb-3">
             {customIcon && (
@@ -69,8 +131,8 @@ export function HowItWorks({steps, locale, cta, themeColor = '#D8B0A8', customIc
           </div>
 
           <h2 className="text-5xl sm:text-6xl tracking-tight text-slate-900">
-            <span className="font-body">{steps.title?.before}</span>{' '}
-            <span className="font-display font-normal text-[var(--theme-accent)] tracking-tight">
+            <span className="font-normal">{steps.title?.before}</span>{' '}
+            <span className="font-display text-[var(--theme-accent)] tracking-tight">
               {steps.title?.accent}
             </span>{' '}
             {steps.title?.after && (
@@ -81,47 +143,44 @@ export function HowItWorks({steps, locale, cta, themeColor = '#D8B0A8', customIc
           </h2>
         </div>
 
-        {/* Dynamic Grid Layout Container */}
         <div
-          className={`flex flex-col lg:grid ${gridConfig} gap-10 lg:gap-6 items-stretch relative`}
+          className={`flex flex-col md:grid ${gridConfig} gap-10 md:gap-6 items-stretch relative`}
         >
           {steps.items.map((step, index) => {
-            // Check if JSON specifies "cover" vs "contain", default to "contain" for backward compatibility
             const fitType = step.imageFit === 'cover' ? 'object-cover' : 'object-contain'
-            // Mockups (contain) look better with inner padding, full-bleed (cover) images shouldn't have any padding
             const paddingClass = step.imageFit === 'cover' ? 'p-0' : 'p-6 sm:p-8'
 
             return (
               <div
                 key={step.number || index}
-                className="flex flex-col relative"
-                style={{minWidth: 0}}
+                className="flex flex-col relative step-item"
+                style={{minWidth: 0, '--stagger': index}}
               >
-                {/* Mobile Responsive Vertical Connector Line */}
-                {index < steps.items.length - 1 && <VerticalConnector />}
+                {index < steps.items.length - 1 && <VerticalConnector stagger={index} />}
 
-                {/* Header Metrics Row Block */}
                 <div className="mb-5 relative w-full">
-                  <div className="grid grid-cols-[36px_1fr] lg:flex lg:flex-col items-start lg:items-center gap-4 lg:gap-0 w-full">
-                    <div className="flex justify-center lg:relative z-10">
+                  <div className="grid grid-cols-[36px_1fr] md:flex md:flex-col items-start md:items-center gap-4 md:gap-0 w-full">
+                    <div className="flex justify-center md:relative z-10">
                       <StepBadge number={step.number} />
                     </div>
 
-                    <div className="flex flex-col pt-0.5 lg:pt-0 lg:items-center lg:text-center lg:min-h-[110px]">
-                      <h3 className="text-xl lg:text-[17px] text-slate-900 lg:mt-4 tracking-tight leading-tight">
+                    <div className="flex flex-col pt-0.5 md:pt-0 md:items-center md:text-center md:min-h-[110px]">
+                      <h3 className="text-xl md:text-[17px] text-slate-900 md:mt-4 tracking-tight leading-tight">
                         {step.title}
                       </h3>
-                      <p className="text-xs sm:text-[13px] text-slate-500 mt-2 max-w-sm lg:max-w-[200px] leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-slate-500 mt-2 max-w-sm md:max-w-[200px] leading-relaxed">
                         {step.description}
                       </p>
                     </div>
                   </div>
 
-                  {/* Dynamic Horizontal Connector for Desktops */}
                   {index < steps.items.length - 1 && (
-                    <div className="hidden lg:block absolute top-[18px] left-[calc(50%+24px)] rtl:right-[calc(50%+24px)] rtl:left-auto w-[calc(100%-48px)] z-0 pointer-events-none rtl:-scale-x-100">
+                    <div
+                      className="hidden md:block absolute top-[18px] start-[calc(50%+24px)] w-[calc(100%-48px)] z-0 pointer-events-none connector-h"
+                      style={{'--stagger': index}}
+                    >
                       <svg
-                        className="w-full h-4 overflow-visible"
+                        className="w-full h-4 overflow-visible rtl:-scale-x-100"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                       >
@@ -161,19 +220,25 @@ export function HowItWorks({steps, locale, cta, themeColor = '#D8B0A8', customIc
                   )}
                 </div>
 
-                {/* Visual Canvas Container Box */}
-                <div className="pl-[52px] rtl:pl-0 rtl:pr-[52px] lg:pl-0 rtl:lg:pr-0 w-full mt-auto">
+                <div className="pl-[52px] rtl:pl-0 rtl:pr-[52px] md:pl-0 rtl:md:pr-0 w-full mt-auto">
                   <div
                     className={`rounded-[32px] bg-[#f5f7fa] overflow-hidden relative aspect-[1/1] w-full shadow-[inset_0_0_1px_rgba(0,0,0,0.05)] ${paddingClass}`}
                   >
-                    {step.image && (
-                      <Image
-                        src={step.image}
-                        alt={step.title}
-                        fill
+                    {step.video ? (
+                      <StepVideo
+                        src={step.video}
                         className={`w-full h-full ${fitType} transition-transform duration-300`}
-                        sizes="(max-width: 1024px) 100vw, 33vw"
                       />
+                    ) : (
+                      step.image && (
+                        <Image
+                          src={step.image}
+                          alt={step.title}
+                          fill
+                          className={`w-full h-full ${fitType} transition-transform duration-300`}
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      )
                     )}
                   </div>
                 </div>
@@ -182,7 +247,6 @@ export function HowItWorks({steps, locale, cta, themeColor = '#D8B0A8', customIc
           })}
         </div>
 
-        {/* Global Footer Form Button */}
         <div className="mt-16 flex justify-center px-4">
           <Button href={localizedPath('/assessment', locale)} variant="secondary">
             {cta}

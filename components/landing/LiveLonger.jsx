@@ -1,3 +1,6 @@
+'use client'
+
+import React from 'react'
 import {Button} from '@/components/ui/button'
 import {localizedPath} from '@/lib/i18n/routing'
 
@@ -29,6 +32,8 @@ function WeightCard({
     change: '↓16%',
     description: 'Stay on track with real-time health insights and measurable progress.',
   },
+  inView,
+  delay = 0,
 }) {
   // Brand aware color accent for the trend indicator & graph line
   const accentColor = '#E8F55A'
@@ -53,7 +58,7 @@ function WeightCard({
         </span>
       </div>
 
-      {/* 3. Smooth SVG Bezier Chart Graphic */}
+      {/* 3. Smooth SVG Bezier Chart Graphic with Animated Stroke */}
       <div className="h-16 w-full my-4 relative flex items-center">
         <svg viewBox="0 0 240 60" className="w-full h-full" fill="none" aria-hidden="true">
           {/* Horizontal Grid lines */}
@@ -61,7 +66,7 @@ function WeightCard({
           <line x1="0" y1="30" x2="240" y2="30" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
           <line x1="0" y1="55" x2="240" y2="55" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
 
-          {/* Custom Trendline Path */}
+          {/* Custom Trendline Path with Drawing Transition */}
           <path
             d="M 2,5 
                C 30,5 45,35 70,42 
@@ -71,6 +76,12 @@ function WeightCard({
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+            pathLength="1"
+            style={{
+              strokeDasharray: 1,
+              strokeDashoffset: inView ? 0 : 1,
+              transition: `stroke-dashoffset 2.1s cubic-bezier(0.16, 1, 0.3, 1) ${delay + 250}ms`,
+            }}
           />
         </svg>
       </div>
@@ -128,7 +139,28 @@ function ProtocolCard({protocol, brand}) {
 }
 
 export function LiveLonger({section, locale, brand}) {
-  // Updated angles to scale cleanly from bottom-right up to top-left
+  const cardsRef = React.useRef(null)
+  const [inView, setInView] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = cardsRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      {rootMargin: '0px 0px -10% 0px', threshold: 0.35}
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  // Dynamic brand spotlight-equivalent gradient
   const gradientStyles =
     brand === 'noor'
       ? {
@@ -144,7 +176,7 @@ export function LiveLonger({section, locale, brand}) {
 
   return (
     <section className="px-4 sm:px-8 py-16 lg:py-24">
-      {/* Outer Card block with dynamic brand spotlight-equivalent gradient from bottom right to top left */}
+      {/* Outer Card block with dynamic brand gradient */}
       <div
         style={gradientStyles}
         className="relative overflow-hidden rounded-[40px] pt-16 pb-5 sm:pt-24 transition-all duration-300 border-[#DFDFDF]"
@@ -186,32 +218,61 @@ export function LiveLonger({section, locale, brand}) {
           </div>
 
           {/* Cards Interface Container Layout */}
-          <div className="relative min-h-[350px] lg:min-h-[440px] flex items-center justify-center">
+          <div
+            ref={cardsRef}
+            className={`relative min-h-[350px] lg:min-h-[440px] flex items-center justify-center ${inView ? 'in-view' : ''}`}
+          >
             {/* Left Desktop Floating Box */}
-            <div className="absolute left-0 xl:left-12 top-12 hidden lg:block">
+            <div
+              className="absolute left-0 xl:left-12 top-12 hidden lg:block card-pop"
+              style={{'--stagger': 0}}
+            >
               <MessageCard message={section.cards.message} brand={brand} />
             </div>
 
             {/* Right Desktop Floating Stack */}
             <div className="absolute right-0 xl:right-12 -top-20 hidden lg:block space-y-20">
-              <WeightCard weight={section.cards.weight} brand={brand} />
-              <ProtocolCard protocol={section.cards.protocol} brand={brand} />
+              <div className="card-pop" style={{'--stagger': 1}}>
+                <WeightCard
+                  weight={section.cards.weight}
+                  brand={brand}
+                  inView={inView}
+                  delay={300}
+                />
+              </div>
+              <div className="card-pop" style={{'--stagger': 2}}>
+                <ProtocolCard protocol={section.cards.protocol} brand={brand} />
+              </div>
             </div>
 
-            {/* Mobile/Small screen floating absolute grid mapping matrix layout block */}
+            {/* Mobile/Small screen floating absolute layout */}
             <div className="absolute inset-0 lg:hidden w-full h-full min-h-[350px] pointer-events-none z-10">
-              {/* Message Card - Mid Left Overlap */}
-              <div className="absolute left-[-20px] top-[25%] transform scale-[0.52] origin-left pointer-events-auto">
+              {/* Message Card */}
+              <div
+                className="absolute left-[0px] top-[25%] transform scale-[0.50] origin-left pointer-events-auto card-pop"
+                style={{'--stagger': 0}}
+              >
                 <MessageCard message={section.cards.message} brand={brand} />
               </div>
 
-              {/* Weight Card - Mid Right Overlap */}
-              <div className="absolute right-[-25px] top-[5%] transform scale-[0.52] origin-right pointer-events-auto">
-                <WeightCard weight={section.cards.weight} brand={brand} />
+              {/* Weight Card */}
+              <div
+                className="absolute right-[0px] top-[5%] transform scale-[0.40] origin-right pointer-events-auto card-pop"
+                style={{'--stagger': 1}}
+              >
+                <WeightCard
+                  weight={section.cards.weight}
+                  brand={brand}
+                  inView={inView}
+                  delay={300}
+                />
               </div>
 
-              {/* Protocol Card - Bottom Centered Layer */}
-              <div className="absolute bottom-1 left-1/2 -translate-x-1/2 transform scale-[0.58] origin-bottom pointer-events-auto">
+              {/* Protocol Card */}
+              <div
+                className="absolute bottom-1 left-1/2 -translate-x-1/2 sm:left-30 transform scale-[0.58] origin-bottom pointer-events-auto card-pop"
+                style={{'--stagger': 2}}
+              >
                 <ProtocolCard protocol={section.cards.protocol} brand={brand} />
               </div>
             </div>

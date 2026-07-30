@@ -57,6 +57,7 @@
   },
   "doctors": {
     "label": "عِش حياة أطول",
+    "icon": "/images/icons/steps.svg",
     "title": {
       "before": "تعرّف على",
       "accent": "الأطباء"
@@ -64,45 +65,58 @@
     "cta": "احجز موعدًا",
     "items": [
       {
-        "name": "د. عمر حسن، MD",
+        "name": "د. عبد الله السبتي، MD",
         "specialty": "طبيب عام",
-        "scfhs": "1185402",
-        "image": "/images/doctor.jpeg"
+        "scfhs": "1156284",
+        "image": "/images/{brand}/doctor1.png"
       },
       {
-        "name": "د. أمير خالد، MD",
-        "specialty": "أخصائي أمراض القلب",
-        "scfhs": "1273918",
-        "image": "/images/doctor.jpeg"
+        "name": "د. يوسف القحطاني، MD",
+        "specialty": "أخصائي جلدية",
+        "scfhs": "1298347",
+        "image": "/images/{brand}/doctor2.png"
       },
       {
-        "name": "د. كريم الفايد",
+        "name": "د. ناصر الحربي، MD",
         "specialty": "أخصائي الغدد الصماء",
-        "scfhs": "1094627",
-        "image": "/images/doctor.jpeg"
+        "scfhs": "1073519",
+        "image": "/images/{brand}/doctor3.png"
       },
       {
-        "name": "د. سارة المطيري",
-        "specialty": "أخصائية جلدية",
-        "scfhs": "1356804",
-        "image": "/images/doctor.jpeg"
-      },
-      {
-        "name": "د. نادية فاروق",
-        "specialty": "أخصائية تغذية",
-        "scfhs": "1418273",
-        "image": "/images/doctor.jpeg"
-      },
-      {
-        "name": "د. فيصل الرشيد",
+        "name": "د. سعود الراشد، MD",
         "specialty": "أخصائي مسالك بولية",
-        "scfhs": "1247591",
-        "image": "/images/doctor.jpeg"
+        "scfhs": "1214763",
+        "image": "/images/{brand}/doctor4.png"
+      },
+      {
+        "name": "د. تركي الدوسري، MD",
+        "specialty": "أخصائي أمراض القلب",
+        "scfhs": "1342198",
+        "image": "/images/{brand}/doctor1.png"
+      },
+      {
+        "name": "د. ماجد الزهراني، MD",
+        "specialty": "أخصائي علاج شعر",
+        "scfhs": "1089452",
+        "image": "/images/{brand}/doctor2.png"
+      },
+      {
+        "name": "د. بندر الشمري، MD",
+        "specialty": "الطب الباطني",
+        "scfhs": "1256730",
+        "image": "/images/{brand}/doctor3.png"
+      },
+      {
+        "name": "د. حمزة المالكي، MD",
+        "specialty": "طبيب عام",
+        "scfhs": "1198624",
+        "image": "/images/{brand}/doctor4.png"
       }
     ]
   },
   "faqs": {
     "label": "الأسئلة الشائعة",
+    "icon": "/images/icons/steps.svg",
     "title": {
       "before": "الأسئلة الأكثر",
       "accent": "شيوعًا"

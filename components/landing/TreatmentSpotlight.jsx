@@ -1,9 +1,11 @@
 'use client'
 
+import React from 'react'
 import Image from 'next/image'
 import {Button} from '@/components/ui/button'
 import {cn} from '@/lib/utils'
 import {localizedPath} from '@/lib/i18n/routing'
+import {FiArrowUpRight} from 'react-icons/fi'
 
 function SectionLabel({label, icon}) {
   return (
@@ -12,6 +14,30 @@ function SectionLabel({label, icon}) {
       <span className="text-sm font-semibold text-slate-600/80">{label}</span>
     </div>
   )
+}
+
+function useCountUp(target, inView, duration = 1400) {
+  const [value, setValue] = React.useState(0)
+
+  React.useEffect(() => {
+    if (!inView) return
+    let start = null
+    let raf
+
+    const easeOutExpo = t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t))
+
+    const tick = timestamp => {
+      if (start === null) start = timestamp
+      const progress = Math.min((timestamp - start) / duration, 1)
+      setValue(Math.round(easeOutExpo(progress) * target))
+      if (progress < 1) raf = requestAnimationFrame(tick)
+    }
+
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [inView, target, duration])
+
+  return value
 }
 
 function Sparkline({tone = 'white'}) {
@@ -29,7 +55,7 @@ function Sparkline({tone = 'white'}) {
   )
 }
 
-function KagiChart({gradientId}) {
+function KagiChart({gradientId, inView, stagger = 0}) {
   return (
     <svg viewBox="0 0 60 24" className="w-14 h-6" fill="none" aria-hidden="true">
       <defs>
@@ -51,6 +77,12 @@ function KagiChart({gradientId}) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        pathLength="1"
+        style={{
+          strokeDasharray: 1,
+          strokeDashoffset: inView ? 0 : 1,
+          transition: `stroke-dashoffset 1.1s cubic-bezier(0.16, 1, 0.3, 1) ${stagger * 200 + 200}ms`,
+        }}
       />
     </svg>
   )
@@ -59,6 +91,73 @@ function KagiChart({gradientId}) {
 export function TreatmentSpotlight({spotlight, locale, brand}) {
   const isRtl = locale === 'ar'
   const track = spotlight.track
+
+  // 1. Observer for top two cards animation
+  const topCardsRef = React.useRef(null)
+  const [cardsInView, setCardsInView] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = topCardsRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setCardsInView(true)
+          observer.disconnect()
+        }
+      },
+      {threshold: 0.25}
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  // 2. Observers for bottom section elements
+  const activityRef = React.useRef(null)
+  const [inView, setInView] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = activityRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      {threshold: 0.3}
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const monthCardRef = React.useRef(null)
+  const [monthInView, setMonthInView] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = monthCardRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMonthInView(true)
+          observer.disconnect()
+        }
+      },
+      {threshold: 0.3}
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const monthCount = useCountUp(3894, monthInView)
 
   return (
     <section className="py-20 sm:py-28 px-4" dir={isRtl ? 'rtl' : 'ltr'}>
@@ -77,17 +176,23 @@ export function TreatmentSpotlight({spotlight, locale, brand}) {
           </h2>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 relative z-20 mb-16">
+        <div
+          ref={topCardsRef}
+          className={`grid gap-6 sm:grid-cols-2 relative z-20 mb-16 ${
+            cardsInView ? 'in-view' : ''
+          }`}
+        >
           {spotlight.cards.slice(0, 2).map((card, index) => (
             <div
               key={index}
-              className={`relative overflow-hidden rounded-[32px] p-8 sm:p-10 flex flex-col justify-end min-h-[500px] ${
+              style={{'--stagger': index}}
+              className={`treatment-grid-card-reveal relative overflow-hidden rounded-[32px] p-8 sm:p-10 flex flex-col justify-end min-h-[500px] ${
                 card.dark
                   ? 'bg-black/40 border border-white/10'
                   : 'bg-white border border-[#DFDFDF]'
               } backdrop-blur-md transition-transform duration-300 hover:-translate-y-1`}
             >
-              <div className="absolute inset-0 z-0 select-none pointer-events-none opacity-90">
+              <div className="absolute inset-0 z-0 select-none pointer-events-none opacity-90 transition-transform duration-700 ease-out hover:scale-105">
                 {card.dark ? (
                   <Image
                     src={`/images/${brand}/landing/iphone-back.png`}
@@ -161,93 +266,90 @@ export function TreatmentSpotlight({spotlight, locale, brand}) {
           </div>
 
           <div className="lg:col-span-7 relative h-[460px] sm:h-[560px] lg:h-[600px] w-full flex items-center justify-center lg:justify-end select-none">
-            {/* Top Month Tracking Card */}
             <div
+              ref={monthCardRef}
               className={cn(
-                'absolute top-12 z-30 w-[260px] rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-5 shadow-2xl hidden sm:block pointer-events-none text-left rtl:text-right',
-                isRtl ? 'right-0' : 'left-0'
+                'absolute -top-5 sm:top-12 z-0 w-[190px] sm:w-[260px] rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-3 sm:p-5 shadow-2xl pointer-events-none text-left rtl:text-right',
+                isRtl ? 'right-2 sm:right-0' : 'left-2 sm:left-0'
               )}
             >
-              <span className="text-xs text-white/60 block font-medium">
+              <span className="text-[15px] text-white block font-medium">
                 {track.monthTracking.label}
               </span>
-              <div className="flex items-baseline gap-1.5 mt-2">
-                <svg
-                  className="size-4 text-white/70"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path d="M13 17l-2-2-4 4M4 6h6M4 10h4" strokeLinecap="round" />
-                </svg>
-                <span className="text-2xl text-white tracking-tight font-medium">3,894</span>
-                <span className="text-xs text-white/70">{track.monthTracking.unit}</span>
+              <div className="flex items-baseline gap-1 sm:gap-1.5 mt-1 sm:mt-2">
+                <img src="/images/icons/running.svg" alt="" />
+                <span className="text-lg sm:text-2xl text-white tracking-tight font-medium tabular-nums">
+                  {monthCount.toLocaleString()}
+                </span>
+                <span className="text-[10px] sm:text-xs text-white/70">
+                  {track.monthTracking.unit}
+                </span>
                 <span
                   className={cn(
-                    'text-[10px] text-white bg-[var(--color-accent)] px-1.5 py-0.5 rounded-full font-medium',
-                    isRtl ? 'mr-2' : 'ml-2'
+                    'text-[9px] sm:text-[10px] text-white bg-[var(--color-accent)] px-1 sm:px-1.5 py-0.5 rounded-full font-medium flex items-center gap-0.5',
+                    isRtl ? 'mr-1 sm:mr-2' : 'ml-1 sm:ml-2'
                   )}
                 >
-                  ↗ {track.monthTracking.change}
+                  <FiArrowUpRight />
+                  {track.monthTracking.change}
                 </span>
               </div>
-              <p className="mt-4 text-[11px] text-white/60 leading-snug font-normal">
+              <p className="mt-2 sm:mt-4 text-[10px] sm:text-[11px] text-white/60 leading-snug font-normal line-clamp-2 sm:line-clamp-none">
                 {track.monthTracking.recommendation}
               </p>
-              <div className="mt-3 flex items-center gap-2">
-                <span className="size-6 rounded-full bg-white/10 flex items-center justify-center text-white">
+              <div className="mt-2 sm:mt-3 flex items-center gap-1.5 sm:gap-2">
+                <span className="size-5 sm:size-6 rounded-full bg-white/10 flex items-center justify-center text-white text-xs">
                   ◐
                 </span>
-                <span className="size-6 rounded-full bg-white/10 flex items-center justify-center text-white">
+                <span className="size-5 sm:size-6 rounded-full bg-white/10 flex items-center justify-center text-white text-xs">
                   ✎
                 </span>
               </div>
             </div>
 
-            {/* Bottom Activities Monitor Card */}
             <div
+              ref={activityRef}
               className={cn(
-                'absolute bottom-20 z-30 w-[240px] rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-4 shadow-2xl hidden md:block pointer-events-none text-left rtl:text-right',
-                isRtl ? 'right-10' : 'left-10'
+                'absolute hidden sm:block bottom-16 sm:bottom-20 z-0 w-[190px] sm:w-[240px] rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 p-3 sm:p-4 shadow-2xl pointer-events-none text-left rtl:text-right',
+                isRtl ? 'right-4 sm:right-10' : 'left-4 sm:left-10 lg:-left-10'
               )}
             >
-              <div className="space-y-3 text-xs">
+              <div className="space-y-2 sm:space-y-3 text-[11px] sm:text-xs">
                 {track.activities.map((activity, i) => (
                   <div key={activity.label}>
                     <div className="flex justify-between items-center text-white/80">
                       <div>
-                        <span className="block font-medium">{activity.label}</span>
-                        <span className="block text-[10px] text-white/50 font-normal">
+                        <span className="block font-medium truncate max-w-[80px] sm:max-w-none">
+                          {activity.label}
+                        </span>
+                        <span className="block text-[9px] sm:text-[10px] text-white/50 font-normal">
                           {activity.status}
                         </span>
                       </div>
                       {activity.time ? (
-                        <div className="flex items-center gap-2">
-                          <KagiChart gradientId={`kagi-${i}`} />
-                          <span className="font-mono text-white/90 text-[11px]">
+                        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                          <KagiChart gradientId={`kagi-${i}`} inView={inView} stagger={i} />
+                          <span className="font-mono text-white/90 text-[10px] sm:text-[11px]">
                             {activity.time}
                           </span>
                         </div>
                       ) : null}
                     </div>
                     {i < track.activities.length - 1 && (
-                      <div className="w-full h-px bg-white/10 mt-3" />
+                      <div className="w-full h-px bg-white/10 mt-2 sm:mt-3" />
                     )}
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Main Phone & Person Asset Layer Frame */}
             <div
               className={cn(
-                'relative w-[260px] sm:w-[300px] lg:w-[320px] h-full flex items-end justify-center pointer-events-none',
-                isRtl ? 'lg:ml-12' : 'lg:mr-12'
+                'sm:left-30 md:left-20 lg:left-15 relative z-20 w-[260px] sm:w-[300px] lg:w-[320px] h-full flex items-end justify-center pointer-events-none',
+                isRtl ? 'lg:-ml-4' : 'lg:mr-12'
               )}
             >
-              <div className="relative w-full h-[90%] z-10 translate-y-15">
+              <div className="relative w-full h-[90%] z-10 translate-y-20">
                 <Image
                   src={`/images/${brand}/landing/iphone-front.png`}
                   alt="Patient mobile app track interface presentation mockup"
@@ -274,31 +376,25 @@ export function TreatmentSpotlight({spotlight, locale, brand}) {
                 />
               </div>
 
-              {/* Floating Assessment Button Capsule */}
               <a
                 href={localizedPath('/assessment', locale)}
                 className={cn(
-                  'absolute bottom-6 z-40 inline-flex items-center gap-3 rounded-full bg-white pl-3 pr-5 py-2.5 shadow-xl hover:-translate-y-0.5 transition-transform pointer-events-auto w-max max-w-[280px] sm:max-w-xs text-left rtl:text-right',
-                  isRtl ? 'left-[-45px]' : 'right-[-45px]'
+                  'absolute bottom-6 z-40 inline-flex items-center gap-3 rounded-full bg-white p-1 px-2 sm:px-2 sm:py-1 shadow-xl hover:-translate-y-0.5 transition-transform pointer-events-auto max-w-[200px] text-left rtl:text-right',
+                  isRtl ? 'left-[-45px]' : 'left-30'
                 )}
               >
-                <span className="size-8 rounded-full bg-[#eef4fb] flex items-center justify-center shrink-0">
-                  <svg
-                    className="size-4 text-[var(--color-accent)]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M14 5l5 5M9 3l3 3M15 9l-9 9-3 1 1-3 9-9z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span className="text-sm text-slate-900 leading-tight truncate font-medium">
+                <div
+                  className="relative flex items-center justify-center size-8 sm:size-9 rounded-full shrink-0 p-[3px]"
+                  style={{
+                    background:
+                      'conic-gradient(from 135deg, var(--color-accent) 0deg, var(--color-accent) 70deg, #e5e7eb 120deg)',
+                  }}
+                >
+                  <span className="flex size-full items-center justify-center rounded-full bg-white">
+                    <img src="/images/icons/dumbell.svg" alt="" className="size-4" />
+                  </span>
+                </div>
+                <span className="text-xs sm:text-sm text-slate-900 font-medium">
                   {track.assessmentCta}
                 </span>
               </a>

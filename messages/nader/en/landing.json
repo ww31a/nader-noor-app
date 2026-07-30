@@ -120,8 +120,8 @@
         "number": "3",
         "title": "Ongoing Care & Support",
         "description": "To help you succeed",
-        "image": "/images/{brand}/landing/landing_step3.png",
-        "imageFit": "contain"
+        "video": "/images/{brand}/step3.mp4",
+        "imageFit": "cover"
       }
     ]
   },
@@ -247,12 +247,12 @@
     "articles": [
       {
         "title": "How long does minoxidil take to work?",
-        "cta": "Check Eligibility"
+        "cta": "Read More"
       },
-      {"title": "Learn more about weight loss", "cta": "Check Eligibility"},
+      {"title": "Learn more about weight loss", "cta": "Read More"},
       {
         "title": "Are weight loss drugs covered by insurance?",
-        "cta": "Check Eligibility"
+        "cta": "Read More"
       }
     ],
     "topics": [

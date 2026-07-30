@@ -1,8 +1,7 @@
-import {headers} from 'next/headers'
 import {LandingHero} from '@/components/landing/LandingHero'
 import {HowItWorks} from '@/components/common/HowItWorks'
 import {getI18n} from '@/lib/i18n/server'
-import {getBrandFromHost} from '@/lib/brand'
+import {getBrand} from '@/lib/brand'
 import {TreatmentSpotlight} from '@/components/landing/TreatmentSpotlight'
 import {PartnersStrip} from '@/components/common/PartnersStrip'
 import {SexualHealthSpotlight} from '@/components/landing/SexualHealthSpotlight'
@@ -15,8 +14,7 @@ import {LeadMagnetSection} from '@/components/landing/LeadMagnet'
 
 export async function generateMetadata({params}) {
   const {locale} = await params
-  const headersList = await headers()
-  const brand = getBrandFromHost(headersList.get('host'))
+  const brand = await getBrand()
   const {resources} = await getI18n(locale, brand, ['landing'])
   const landing = resources[locale].landing
 
@@ -28,8 +26,7 @@ export async function generateMetadata({params}) {
 
 export default async function Home({params}) {
   const {locale} = await params
-  const headersList = await headers()
-  const brand = getBrandFromHost(headersList.get('host'))
+  const brand = await getBrand()
 
   const {resources} = await getI18n(locale, brand, ['common', 'landing', 'footer'])
   const common = resources[locale].common

@@ -130,7 +130,7 @@
         "icon": "/images/{brand}/landing/icons/Diploma.svg"
       },
       {
-        "text": "متوافق مع PDPL",
+        "text": "متوافق مع نظام حماية البيانات الشخصية (PDPL)",
         "icon": "/images/{brand}/landing/icons/sort.svg"
       },
       {
@@ -242,7 +242,7 @@
       },
       "weight": {
         "label": "إدارة الوزن",
-        "value": "76 كجم",
+        "value": "60 كجم",
         "change": "↓16%",
         "description": "ابقي على المسار الصحيح مع رؤى صحية لحظية وتقدم ملموس."
       },

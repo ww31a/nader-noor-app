@@ -1,11 +1,58 @@
 'use client'
 
-import {useState} from 'react'
+import {useState, useRef, useEffect} from 'react'
 import {Button} from '@/components/ui/button'
 import {TextField} from '@/components/ui/text-field'
 
-export function LeadMagnetSection({section, locale, brand}) {
+function useCountUp(target, inView, duration = 1200) {
+  const [value, setValue] = useState(0)
+
+  useEffect(() => {
+    if (!inView) return
+    let start = null
+    let raf
+
+    const tick = timestamp => {
+      if (start === null) start = timestamp
+      const progress = Math.min((timestamp - start) / duration, 1)
+      setValue(Math.round(progress * target))
+      if (progress < 1) raf = requestAnimationFrame(tick)
+    }
+
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [inView, target, duration])
+
+  return value
+}
+
+export function LeadMagnetSection({section, locale, brand = 'nader'}) {
   const [email, setEmail] = useState('')
+  const cardRef = useRef(null)
+  const [inView, setInView] = useState(false)
+
+  // IntersectionObserver to kick off count-up on scroll
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true)
+          observer.disconnect()
+        }
+      },
+      {threshold: 0.3}
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const workoutCount = useCountUp(42, inView)
+  const sleepCount = useCountUp(36, inView)
+  const dietCount = useCountUp(20, inView)
 
   const handleSubmit = e => {
     e.preventDefault()
@@ -16,9 +63,9 @@ export function LeadMagnetSection({section, locale, brand}) {
   const isNoor = brand === 'noor'
 
   const config = {
-    textColor: isNoor ? 'text-[#9A3B5A]' : 'text-[#7ea3cc]',
+    textColor: 'text-[var(--color-accent)]',
     blobColor: isNoor ? '#FACAD9' : '#8EBEFF',
-    // Fallback path definition logic handles missing parameters seamlessly
+    dietColor: isNoor ? '#9A3B5A' : '#56A2CD',
     imagePath: `/images/${brand}/landing/iphonecta.png`,
     sectionIcon: section.icon,
   }
@@ -34,9 +81,9 @@ export function LeadMagnetSection({section, locale, brand}) {
       />
 
       {/* ─── CARDS CONTAINER ─── */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
         {/* Left Side: Form Content Panel */}
-        <div className="rounded-[32px] bg-white border border-black/[0.03] p-8 sm:p-12 lg:p-16 flex flex-col justify-between items-start min-h-[540px] shadow-[0_4px_30px_rgba(0,0,0,0.01)]">
+        <div className="rounded-[32px] bg-white border border-black/[0.03] p-8 sm:p-10 md:p-10 lg:p-16 flex flex-col justify-between items-start min-h-[480px] md:min-h-[520px] shadow-[0_4px_30px_rgba(0,0,0,0.01)]">
           {/* Top Label & Headers */}
           <div className="w-full">
             <div className="inline-flex items-center gap-2 mb-6">
@@ -44,7 +91,7 @@ export function LeadMagnetSection({section, locale, brand}) {
               <span className="text-sm text-black/50 tracking-tight">{section.label}</span>
             </div>
 
-            <h2 className="text-4xl sm:text-5xl lg:text-[56px] leading-[1.1] tracking-tight text-[#111827] mb-6 max-w-[540px]">
+            <h2 className="text-4xl sm:text-5xl md:text-[42px] lg:text-[56px] leading-[1.1] tracking-tight text-[#111827] mb-6 max-w-[540px]">
               <span className={`font-display font-medium ${config.textColor}`}>
                 {section.title.accent}
               </span>{' '}
@@ -75,16 +122,17 @@ export function LeadMagnetSection({section, locale, brand}) {
         </div>
 
         {/* Right Side: Media Asset Container */}
-        <div className="rounded-[32px] bg-[#ebebeb] relative overflow-hidden min-h-[540px] lg:h-auto shadow-[0_4px_30px_rgba(0,0,0,0.01)]">
+        <div className="rounded-[32px] bg-[#ebebeb] relative overflow-hidden min-h-[460px] md:min-h-[520px] md:h-auto shadow-[0_4px_30px_rgba(0,0,0,0.01)]">
           <img
             src={config.imagePath}
             alt="iphone-cta"
             className="absolute inset-0 w-full h-full object-cover object-top z-0 select-none pointer-events-none"
           />
 
-          {/* ─── 20% BLACK BLUR FLOATING CARD (Skills board) ─── */}
+          {/* ─── FLOATING SKILLS BOARD CARD ─── */}
           <div
-            className="absolute bottom-8 left-6 right-6 sm:left-8 sm:right-auto sm:w-[360px] rounded-[28px] border border-white/10 p-6 backdrop-blur-xl z-10 shadow-2xl select-none text-white"
+            ref={cardRef}
+            className="h-[250px] absolute bottom-6 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-auto sm:w-[320px] md:w-[300px] lg:w-[360px] rounded-[28px] border border-white/10 p-5 sm:p-6 backdrop-blur-xl z-10 shadow-2xl select-none text-white"
             style={{backgroundColor: 'rgba(0, 0, 0, 0.20)'}}
           >
             <div className="flex items-start justify-between mb-1">
@@ -100,44 +148,58 @@ export function LeadMagnetSection({section, locale, brand}) {
               <span className="text-white/60 text-lg cursor-pointer hover:text-white">•••</span>
             </div>
 
-            <div className="mt-8 space-y-4">
-              <div>
-                <div className="flex justify-between text-[11px] text-white/60 mb-1.5">
-                  <span>{section.skillsBoard?.workout}</span>
-                  <span className="font-semibold text-white/90">42%</span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      background:
-                        'linear-gradient(90deg, #1495FA 0%, #72DDF5 25%, #C0EDDC 50%, #F3BC74 75%, #FF4000 100%)',
-                    }}
-                  />
-                </div>
-              </div>
+            {/* Three-column bar indicators */}
+            <div className="mt-6 md:mt-8 grid grid-cols-3 gap-3">
+              <span className="text-[11px] text-white/70 whitespace-nowrap">
+                {section.skillsBoard?.workout}
+              </span>
+              <span className="text-[11px] text-white/70 whitespace-nowrap">
+                {section.skillsBoard?.sleep}
+              </span>
+              <span className="text-[11px] text-white/70 whitespace-nowrap">
+                {section.skillsBoard?.diet}
+              </span>
 
-              <div>
-                <div className="flex justify-between text-[11px] text-white/60 mb-1.5">
-                  <span>{section.skillsBoard?.sleep}</span>
-                  <span className="font-semibold text-white/90">36%</span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div className="h-full rounded-full" style={{background: '#FF4000'}} />
-                </div>
+              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{
+                    width: '100%',
+                    background:
+                      'linear-gradient(90deg, #1495FA 0%, #72DDF5 25%, #C0EDDC 50%, #F3BC74 75%, #FF4000 100%)',
+                  }}
+                />
               </div>
+              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{width: '100%', background: '#FF4000'}}
+                />
+              </div>
+              <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-500"
+                  style={{width: '100%', background: config.dietColor}}
+                />
+              </div>
+            </div>
 
-              <div>
-                <div className="flex justify-between text-[11px] text-white/60 mb-1.5">
-                  <span>{section.skillsBoard?.diet}</span>
-                  <span className="font-semibold text-white/90">20%</span>
-                </div>
-                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{background: isNoor ? '#9A3B5A' : '#56A2CD'}}
-                  />
-                </div>
+            {/* Legend row with count-up values */}
+            <div className="mt-5 md:mt-6 grid grid-cols-3 gap-3">
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#72DDF5]" />
+                <span className="text-sm font-medium text-white tabular-nums">{workoutCount}%</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#FF4000]" />
+                <span className="text-sm font-medium text-white tabular-nums">{sleepCount}%</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span
+                  className="size-1.5 rounded-full"
+                  style={{backgroundColor: config.dietColor}}
+                />
+                <span className="text-sm font-medium text-white tabular-nums">{dietCount}%</span>
               </div>
             </div>
           </div>

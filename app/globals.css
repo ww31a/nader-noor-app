@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
 
 :root {
   --background: #ffffff;
@@ -106,6 +108,19 @@ body {
 html[lang="ar"] body,
 html[lang="ar"] body * {
   font-weight: 400;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] p,
+html[lang="ar"] li,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] h5,
+html[lang="ar"] h6 {
+  letter-spacing: normal;
+  line-height: 1.7;
 }
 
 button,
@@ -396,6 +411,21 @@ a {
   transform: rotate(-7deg);
 }
 
+/* Ensure Headings inside Rich Text use Pangaia Font with normal weight */
+.prose h1, 
+.prose h2, 
+.prose h3, 
+.prose h4 {
+  font-family: var(--font-pangaia), Georgia, serif !important;
+  font-weight: 400 !important;
+  color: #000000;
+}
+
+/* Image container safety */
+.prose img {
+  border-radius: 24px;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -410,3 +440,187 @@ a {
     width: min(100% - 24px, 1400px);
   }
 }
+
+@keyframes settleRight {
+  0%, 100% { transform: rotate(30deg); }
+  50%      { transform: rotate(15deg); }
+}
+@keyframes settleLeft {
+  0%, 100% { transform: rotate(-20deg); }
+  50%      { transform: rotate(-6deg); }
+}
+.animate-settle-right {
+  animation: settleRight 4s ease-in-out infinite;
+}
+.animate-settle-left {
+  animation: settleLeft 4s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+@keyframes numberPop {
+  0%   { transform: scale(0.3); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes heroFeatureIn {
+  0%   { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-feature-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: heroFeatureIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 120ms + 180ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-feature-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+.step-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 260ms);
+}
+.in-view .step-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.step-badge-pop {
+  opacity: 0;
+  transform: scale(0.3);
+}
+.in-view .step-badge-pop {
+  animation: numberPop 0.78s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 260ms + 180ms);
+}
+
+.connector-h {
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 0.7s ease, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 260ms + 420ms);
+}
+[dir='rtl'] .connector-h {
+  transform-origin: right;
+}
+.in-view .connector-h {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.connector-v {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: opacity 0.7s ease, transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 260ms + 420ms);
+}
+.in-view .connector-v {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-item,
+  .step-badge-pop,
+  .connector-h,
+  .connector-v {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes cardPopIn {
+  0%   { opacity: 0; transform: translateY(30px) scale(0.9); }
+  65%  { opacity: 1; transform: translateY(-6px) scale(1.015); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-pop {
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+}
+.in-view .card-pop {
+  animation: cardPopIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--stagger, 0) * 280ms + 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-pop {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+.treatment-grid-card-reveal {
+  opacity: 0;
+  transform: translateY(42px) scale(0.96);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);  
+  transition-delay: calc(var(--stagger, 0) * 180ms);
+  will-change: transform, opacity;
+}
+.in-view .treatment-grid-card-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* @media (hover: hover) and (pointer: fine) {
+  .in-view .treatment-grid-card-reveal:hover {
+    transform: translateY(-10px) scale(1.01);
+  }
+} */
+
+/* .in-view .treatment-grid-card-reveal:active {
+  transform: translateY(-2px) scale(0.985);
+} */
+
+@media (prefers-reduced-motion: reduce) {
+  .treatment-grid-card-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.treatment-card {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 150ms);
+}
+.in-view .treatment-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-feature-reveal {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+[dir='rtl'] .hero-feature-reveal {
+  transform: translateX(12px);
+}
+.in-view .hero-feature-reveal {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger, 0) * 120ms);
+}
+

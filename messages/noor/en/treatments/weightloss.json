@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Weight Loss Treatments & Clinical Plans | nader",
+    "description": "Access doctor-approved GLP-1 weight loss treatments tailored to your biology. Start your online assessment and get free discreet delivery."
+  },
+  "weightLossHero": {
+    "badge": "Trusted by Users in multiple places across the world",
+    "title": {
+      "accent": "Weight loss",
+      "after": "built for your health"
+    },
+    "description": "At nader, we build a treatment plan to help you lose weight and feel your best.",
+    "bullets": [
+      "Clinically proven weight loss",
+      "GLP1 medication that helps you feel fuller",
+      "Is treatment right for me?"
+    ],
+    "cta": "Start my assessment"
+  },
+  "WeightLossTreatments": {
+    "badge": "Weight Loss",
+    "titlePrefix": "Access doctor-approved",
+    "titleHighlight1": "weight loss",
+    "titleHighlight2": "treatments",
+    "titleSuffix": "tailored to you",
+    "cards": {
+      "healthRisks": {
+        "title": "Reduce serious health risks",
+        "description": "Losing just 5–10% of your body weight can significantly improve your cardiovascular health, lower blood pressure, and reduce the risk of type 2 diabetes.",
+        "cta": "Check Eligibility"
+      },
+      "breakCycle": {
+        "title": "Break the cycle",
+        "description": "It's biology, not willpower. Our treatments help reset your metabolism and quiet food noise.",
+        "cta": "Check Eligibility"
+      },
+      "scienceBacked": {
+        "title": "Science-backed treatments",
+        "description": "Access clinically proven GLP-1 medications that target the root biological causes of weight gain, not just the symptoms.",
+        "cta": "See If You Qualify"
+      }
+    }
+  },
+  "steps": {
+    "label": "Simple & Seamless",
+    "title": {
+      "before": "How",
+      "accent": "nader works"
+    },
+    "cta": "Begin Assessment",
+    "items": [
+      {
+        "number": "1",
+        "title": "Online Assessment",
+        "description": "Answer questions about your health history and weight loss goals in 5 minutes.",
+        "image": "/images/{brand}/weightloss/step1.png"
+      },
+      {
+        "number": "2",
+        "title": "Doctor Consultation",
+        "description": "A licensed physician reviews your profile and prescribes the right treatment for you.",
+        "image": "/images/{brand}/weightloss/step2.png"
+      },
+      {
+        "number": "3",
+        "title": "Discreet Delivery",
+        "description": "Your medication arrives in plain, unmarked packaging - fast and free shipping.",
+        "image": "/images/{brand}/weightloss/step3.png"
+      }
+    ]
+  },
+  "treatmentOptions": {
+    "title": {
+      "accent": "Doctor-approved",
+      "after": "treatment options"
+    },
+    "items": [
+      {
+        "title": "GLP-1 Receptor Agonists",
+        "description": "Once-weekly injections that mimic a natural hormone to regulate appetite and digestion."
+      },
+      {
+        "title": "Metabolic Boosters",
+        "description": "Daily oral medications designed to jumpstart your metabolism and reduce food cravings."
+      },
+      {
+        "title": "Appetite Suppressants",
+        "description": "Targeted medications that affect the central nervous system to decrease your appetite."
+      }
+    ]
+  },
+  "allInOne": {
+    "label": "Simple tips",
+    "title": {
+      "accent": "Everything",
+      "after": "you need to succeed, all in one place."
+    },
+    "description": "Your subscription covers more than just medication. We provide comprehensive, continuous care to ensure you reach your goals safely.",
+    "features": [
+      "Prescription medication delivered to your door",
+      "Unlimited messaging with your licensed healthcare provider",
+      "Ongoing symptom tracking and dosage adjustments",
+      "Dietitian-designed nutrition and lifestyle plans",
+      "Access to exclusive member support community",
+      "No hidden fees, no surprise bills"
+    ]
+  },
+  "privacy": {
+    "label": "Simple tips",
+    "title": {
+      "before": "Your",
+      "accent": "health",
+      "after": "is your business alone"
+    },
+    "description": "We respect your privacy. All medications are shipped directly to your door in plain, unbranded packaging. No logos, no awkward pharmacy visits.",
+    "items": [
+      {
+        "number": "1",
+        "title": "Unbranded Packaging",
+        "description": "Completely plain boxes, inside and out."
+      },
+      {
+        "number": "2",
+        "title": "Free Expedited Shipping",
+        "description": "Fast, reliable delivery straight from our pharmacy."
+      }
+    ]
+  },
+  "testimonials": {
+    "label": "Simple tips",
+    "title": {
+      "before": "Hear what our",
+      "accent": "customers",
+      "after": "say about us"
+    },
+    "items": [
+      {
+        "name": "Fatima Al-Zahrani",
+        "meta": "Achieved results in 3 months",
+        "text": "I've struggled with my weight for years, but nader has been a game-changer. It's not just about the numbers on the scale; it's about feeling healthier and more energetic. The support from the nader team has been incredible, making this journey feel manageable and sustainable. Highly recommend!",
+        "rating": 5
+      },
+      {
+        "name": "Tariq Mansoor",
+        "meta": "Achieved results in 4 months",
+        "text": "The structured approach made it incredibly simple to stay consistent. Having medication delivered discreetly combined with easy tracking shifted my habits completely. I have dropped sizes without feeling overwhelmed.",
+        "rating": 5
+      },
+      {
+        "name": "Aisha Rehman",
+        "meta": "Achieved results in 6 months",
+        "text": "What I appreciate most is the medical supervision and direct communication channel. It eliminates all guesswork. It feels custom-tailored to my metabolic rhythm rather than a generic template.",
+        "rating": 5
+      }
+    ]
+  },
+  "pricing": {
+    "label": "Pricing",
+    "title": {
+      "before": "Transparent pricing,",
+      "accent": "no surprises"
+    },
+    "sub": "Choose the plan that fits your goals. Medication costs are included in your monthly subscription.",
+    "plans": [
+      {
+        "id": "medication-care",
+        "name": "Medication + Care",
+        "desc": "Everything you need for sustainable weight loss with doctor oversight.",
+        "price": "SAR 749",
+        "period": "/month",
+        "buttonText": "Get Started",
+        "featuresTitle": "What's Included",
+        "features": [
+          "Clinically proven medication",
+          "Unlimited doctor messaging",
+          "Discreet monthly delivery",
+          "Progress tracking tools",
+          "Cancel anytime"
+        ]
+      },
+      {
+        "id": "comprehensive-care",
+        "name": "Comprehensive Care",
+        "desc": "Enhanced support including 1-on-1 coaching for maximum results.",
+        "price": "SAR 1119",
+        "period": "/month",
+        "buttonText": "Get Started",
+        "featuresTitle": "What's Included",
+        "features": [
+          "Everything in Medication + Care",
+          "Bi-weekly coaching calls",
+          "Personalized meal plans",
+          "Fitness routine design",
+          "Priority support"
+        ]
+      }
+    ]
+  },
+  "leadMagnet": {
+    "label": "Simple tips",
+    "title": {
+      "before": "Ready",
+      "accent": "to rewrite",
+      "after": "your health story?"
+    },
+    "description": "Take the 5-minute assessment today to find out if you qualify for our doctor-prescribed weight loss program. No commitment required.",
+    "ctaText": "Start your free assessment",
+    "badge": {
+      "label": "Weight loss result",
+      "duration": "1 month",
+      "value": "-8 kg"
+    }
+  }
+}

@@ -1,13 +1,13 @@
 'use client'
 
-import React from 'react'
+import React, {useState} from 'react'
 import {Button} from '@/components/ui/button'
 import {localizedPath} from '@/lib/i18n/routing'
 
 function DoctorCard({doctor, themeColor}) {
   return (
     <div className="shrink-0 w-[380px] rounded-[20px] border border-black/8 bg-[#FAFAFA] p-6 text-center">
-      {/* Updated Avatar Frame Wrapper */}
+      {/* Avatar Frame Wrapper */}
       <div
         className="size-28 rounded-full mx-auto mb-5 overflow-hidden relative shadow-sm"
         style={{backgroundColor: themeColor ? `${themeColor}33` : 'var(--color-accent-soft)'}}
@@ -19,7 +19,7 @@ function DoctorCard({doctor, themeColor}) {
             className="w-full h-full object-cover object-top pointer-events-none select-none"
           />
         ) : (
-          /* Initials placeholder container block fallback if image is omitted */
+          /* Initials placeholder fallback */
           <div className="w-full h-full flex items-center justify-center text-slate-400 font-bold text-xl uppercase">
             {doctor.name?.substring(4, 6) || 'DR'}
           </div>
@@ -45,15 +45,22 @@ function DoctorCard({doctor, themeColor}) {
 }
 
 function DoctorRow({doctors, reverse = false, themeColor}) {
-  // Loop array track entries safely to allow infinite css translation loops
+  const [paused, setPaused] = useState(false)
   const repeated = [...doctors, ...doctors, ...doctors]
+
   return (
-    /* Force dir="ltr" here so animation translation offsets behave exactly the same way in Arabic mode */
-    <div className="overflow-hidden w-full marquee-mask" dir="ltr">
+    /* Force dir="ltr" so CSS marquee animation translation offsets behave identically across RTL/LTR */
+    <div
+      className="overflow-hidden w-full marquee-mask"
+      dir="ltr"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div
         className="flex gap-4 w-max"
         style={{
           animation: `marquee ${reverse ? '40s' : '30s'} linear infinite ${reverse ? 'reverse' : 'normal'}`,
+          animationPlayState: paused ? 'paused' : 'running',
         }}
       >
         {repeated.map((doctor, index) => (
@@ -69,8 +76,8 @@ function DoctorRow({doctors, reverse = false, themeColor}) {
 export function MeetDoctors({section, locale, themeColor, icon}) {
   if (!section || !section.items) return null
 
-  // FIXED: If we are on mobile, use all unique items inside a single carousel track
-  // Desktop splits the unique items equally into Row 1 and Row 2 so no names duplicate.
+  // Mobile uses all items in a single track.
+  // Desktop splits items across two tracks moving in opposite directions.
   const half = Math.ceil(section.items.length / 2)
   const row1 = section.items.slice(0, half)
   const row2 = section.items.slice(half)
@@ -103,14 +110,14 @@ export function MeetDoctors({section, locale, themeColor, icon}) {
         </div>
       </div>
 
-      {/* Endless Marquee Stream Track Components */}
+      {/* Marquee Track Container */}
       <div className="flex flex-col gap-4 overflow-hidden w-full">
-        {/* MOBILE ONLY MARQUEE TRACK (Contains all unique items sequentially) */}
+        {/* Mobile Track */}
         <div className="lg:hidden">
           <DoctorRow doctors={section.items} themeColor={themeColor} />
         </div>
 
-        {/* DESKTOP ONLY MARQUEE TRACKS (Split into distinct arrays to prevent duplicates) */}
+        {/* Desktop Split Tracks */}
         <div className="hidden lg:flex flex-col gap-4 w-full">
           <DoctorRow doctors={row1} themeColor={themeColor} />
           <DoctorRow doctors={row2} reverse themeColor={themeColor} />

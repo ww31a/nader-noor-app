@@ -1,5 +1,9 @@
 import Link from 'next/link'
 import {localizedPath} from '@/lib/i18n/routing'
+import {FaFacebookF} from 'react-icons/fa'
+import {FaXTwitter} from 'react-icons/fa6'
+import {AiFillInstagram} from 'react-icons/ai'
+import {RiLinkedinFill} from 'react-icons/ri'
 
 /**
  * Maps both English and Arabic compliant JSON footer strings to their respective routes.
@@ -102,6 +106,24 @@ function getLinkHref(linkName, locale) {
   return path === '#' ? '#' : localizedPath(path, locale)
 }
 
+/**
+ * Helper function to match social string names to their respective icons.
+ */
+function renderSocialIcon(social) {
+  const key = typeof social === 'string' ? social.toLowerCase() : ''
+
+  if (key.includes('facebook') || key.includes('fb'))
+    return <FaFacebookF className="size-6 text-white" />
+  if (key.includes('twitter') || key.includes('x'))
+    return <FaXTwitter className="size-3 text-white" />
+  if (key.includes('instagram') || key.includes('insta') || key === 'ig') {
+    return <AiFillInstagram className="size-4 text-white" />
+  }
+  if (key.includes('linkedin')) return <RiLinkedinFill className="size-5 text-white" />
+
+  return <span className="text-xs font-black text-white">{social}</span>
+}
+
 function FooterColumn({group, locale}) {
   // Checks for Rx styling flag natively across rewritten clean headers
   const isTreatmentGroup = group.title === 'Treatments' || group.title === 'العلاجات'
@@ -186,11 +208,12 @@ export function SiteFooter({brandName, footer, locale}) {
             <div className="mt-8 flex gap-3">
               {footer.socials.map(social => (
                 <Link
-                  className="inline-flex size-10 items-center justify-center rounded-full bg-slate-800 text-xs font-black text-white transition hover:bg-[var(--color-accent)]"
+                  className="inline-flex size-10 items-center justify-center rounded-full bg-slate-800 text-white transition hover:bg-[var(--color-accent)] hover:scale-105"
                   href="#"
                   key={social}
+                  aria-label={typeof social === 'string' ? social : 'Social Link'}
                 >
-                  {social}
+                  {renderSocialIcon(social)}
                 </Link>
               ))}
             </div>
@@ -235,11 +258,12 @@ export function SiteFooter({brandName, footer, locale}) {
               <div className="mt-8 flex gap-3">
                 {footer.socials.map(social => (
                   <Link
-                    className="inline-flex size-10 items-center justify-center rounded-full bg-slate-800 text-xs font-black text-white transition hover:bg-[var(--color-accent)]"
+                    className="inline-flex size-10 items-center justify-center rounded-full bg-slate-800 text-white transition hover:bg-[var(--color-accent)] hover:scale-105"
                     href="#"
                     key={social}
+                    aria-label={typeof social === 'string' ? social : 'Social Link'}
                   >
-                    {social}
+                    {renderSocialIcon(social)}
                   </Link>
                 ))}
               </div>

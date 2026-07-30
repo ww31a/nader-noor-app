@@ -8,7 +8,7 @@ import {localizedPath} from '@/lib/i18n/routing'
 export function FAQSection({
   section,
   locale,
-  accentColor = 'text-[var(--color-secondary)]', // Default accent light blue from image
+  accentColor = 'text-[var(--color-accent)]', // Default accent light blue from image
   badgeIcon,
 }) {
   const [openIndex, setOpenIndex] = useState(0) // First item opened by default like the mockup

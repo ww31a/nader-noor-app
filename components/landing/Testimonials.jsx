@@ -342,7 +342,7 @@ export function Testimonials({section, locale, brand}) {
           <div className="absolute z-10 text-center pointer-events-none w-[92vw] max-w-[820px] p-4 select-none">
             <div className="inline-flex items-center gap-2 ">
               <img
-                src={section.icon || `/images/${brand}/landing/icons/step-red.svg`}
+                src={section.icon || `/images/icons/step-red.svg`}
                 alt="section icon"
                 className="size- shrink-0 object-contain"
                 aria-hidden="true"

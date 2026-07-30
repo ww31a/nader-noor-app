@@ -130,7 +130,7 @@
         "icon": "/images/{brand}/landing/icons/Diploma.svg"
       },
       {
-        "text": "متوافق مع PDPL",
+        "text": "متوافق مع نظام حماية البيانات الشخصية (PDPL)",
         "icon": "/images/{brand}/landing/icons/sort.svg"
       },
       {
@@ -145,7 +145,7 @@
   },
   "steps": {
     "label": "الخطوات",
-    "icon": "/images/{brand}/landing/icons/steps.svg",
+    "icon": "/images/icons/steps.svg",
     "title": {
       "before": "كيف",
       "accent": "يعمل نادر"
@@ -172,14 +172,9 @@
       }
     ]
   },
-  "doctorsSection": {
-    "icon": "/images/{brand}/landing/icons/steps.svg"
-  },
-  "faqSection": {
-    "icon": "/images/{brand}/landing/icons/step-red.svg"
-  },
   "spotlight": {
     "label": "إنقاص الوزن",
+    "icon": "/images/icons/steps.svg",
     "title": {
       "before": "احصل على علاجات لإنقاص الوزن",
       "accent": "معتمدة من الأطباء",
@@ -221,6 +216,7 @@
   },
   "sexualHealth": {
     "label": "الصحة الجنسية",
+    "icon": "/images/icons/step-orange.svg",
     "title": {
       "before": "حياة أفضل مع حلول سريعة المفعول وطويلة الأمد من",
       "accent": "نادر"
@@ -230,6 +226,7 @@
   },
   "liveLonger": {
     "label": "عِش أطول",
+    "icon": "/images/icons/steps.svg",
     "title": {
       "before": "طريقة أذكى للعيش",
       "accent": "أطول وأكثر صحة"
@@ -257,6 +254,7 @@
   },
   "testimonials": {
     "label": "التجارب",
+    "icon": "/images/icons/step-purple.svg",
     "title": {
       "before": "قصص حقيقية من أكثر من 10,000 تجربة",
       "accent": "رعاية صحية",
@@ -288,6 +286,7 @@
   },
   "keyInfo": {
     "label": "معلومات مهمة",
+    "icon": "/images/icons/steps.svg",
     "title": {
       "accent": "كل ما",
       "after": "تحتاج إلى معرفته"
@@ -321,6 +320,7 @@
   },
   "leadMagnet": {
     "label": "نصائح بسيطة",
+    "icon": "/images/icons/steps.svg",
     "title": {
       "accent": "احصل على الدليل المجاني",
       "after": "لإدارة الوزن الصحي"
