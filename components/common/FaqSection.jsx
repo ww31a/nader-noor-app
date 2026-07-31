@@ -21,7 +21,7 @@ export function FAQSection({
     <section className="px-4 sm:px-6 py-16 max-w-4xl mx-auto w-full">
       {/* Top Header */}
       <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-2">
+        <div className="inline-flex items-center gap-2 mb-5">
           <img src={badgeIcon} alt="sectionicon" className="size-5 shrink-0" aria-hidden="true" />
           <span className="text-sm text-black/60">{section.label}</span>
         </div>

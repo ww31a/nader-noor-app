@@ -165,7 +165,7 @@ export function TreatmentOptions({
             <span className="font-display font-medium tracking-tight" style={{color: themeColor}}>
               {section.title?.accent}
             </span>
-            <span className="font-sans tracking-tight mt-1 text-slate-900">
+            <span className="font-display tracking-tight mt-1 text-slate-900">
               {section.title?.after}
             </span>
           </h2>

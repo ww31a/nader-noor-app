@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Weight Loss Treatments & Clinical Plans | nader",
+    "title": "Weight Loss Treatments & Clinical Plans | noor",
     "description": "Access doctor-approved GLP-1 weight loss treatments tailored to your biology. Start your online assessment and get free discreet delivery."
   },
   "weightLossHero": {
@@ -9,7 +9,7 @@
       "accent": "Weight loss",
       "after": "built for your health"
     },
-    "description": "At nader, we build a treatment plan to help you lose weight and feel your best.",
+    "description": "At noor, we build a treatment plan to help you lose weight and feel your best.",
     "bullets": [
       "Clinically proven weight loss",
       "GLP1 medication that helps you feel fuller",
@@ -43,9 +43,10 @@
   },
   "steps": {
     "label": "Simple & Seamless",
+    "icon": "/images/icons/step-orange.svg",
     "title": {
       "before": "How",
-      "accent": "nader works"
+      "accent": "noor works"
     },
     "cta": "Begin Assessment",
     "items": [
@@ -105,6 +106,9 @@
       "No hidden fees, no surprise bills"
     ]
   },
+  "doctors": {
+    "icon": "/images/icons/step-pink.svg"
+  },
   "privacy": {
     "label": "Simple tips",
     "title": {
@@ -137,11 +141,11 @@
       {
         "name": "Fatima Al-Zahrani",
         "meta": "Achieved results in 3 months",
-        "text": "I've struggled with my weight for years, but nader has been a game-changer. It's not just about the numbers on the scale; it's about feeling healthier and more energetic. The support from the nader team has been incredible, making this journey feel manageable and sustainable. Highly recommend!",
+        "text": "I've struggled with my weight for years, but noor has been a game-changer. It's not just about the numbers on the scale; it's about feeling healthier and more energetic. The support from the noor team has been incredible, making this journey feel manageable and sustainable. Highly recommend!",
         "rating": 5
       },
       {
-        "name": "Tariq Mansoor",
+        "name": "Kainaat Mansoor",
         "meta": "Achieved results in 4 months",
         "text": "The structured approach made it incredibly simple to stay consistent. Having medication delivered discreetly combined with easy tracking shifted my habits completely. I have dropped sizes without feeling overwhelmed.",
         "rating": 5

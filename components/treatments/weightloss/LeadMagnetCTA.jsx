@@ -5,10 +5,10 @@ import {Button} from '@/components/ui/button'
 
 export function LeadMagnetCTA({
   section,
-  labelIcon,
   accentColorClass = 'text-[var(--color-accent)]',
   ctaAction,
   renderImage,
+  brand,
   locale,
 }) {
   const [inView, setInView] = useState(false)
@@ -36,6 +36,9 @@ export function LeadMagnetCTA({
 
   if (!data) return null
 
+  const labelIcon =
+    brand === 'noor' ? '/images/icons/step-orange.svg' : '/images/icons/step-blue.svg'
+
   return (
     <section
       ref={sectionRef}
@@ -55,7 +58,7 @@ export function LeadMagnetCTA({
           >
             {/* Tag Badge */}
             <div className="inline-flex items-center gap-2 mb-6 self-start">
-              {labelIcon ? labelIcon : <div className="w-4 h-4 rounded-[4px] bg-[#8EBEFF]/70" />}
+              <img src={labelIcon} alt="" className="size-5" />
               <span className="text-xs sm:text-sm font-semibold text-slate-800 tracking-tight">
                 {data.label}
               </span>
@@ -66,7 +69,7 @@ export function LeadMagnetCTA({
               <span className={`font-display font-medium ${accentColorClass}`}>
                 {data.title?.before} {data.title?.accent}
               </span>{' '}
-              <span className="block sm:inline font-sans">{data.title?.after}</span>
+              <span className="block sm:inline">{data.title?.after}</span>
             </h2>
 
             {/* Description Subtext */}

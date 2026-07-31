@@ -4,7 +4,6 @@ import React, {useEffect, useRef, useState} from 'react'
 
 export function TransparentPricing({
   section,
-  labelIcon,
   accentColorClass = 'text-[#56A2CD]',
   cardGradients = {
     cardOne: 'linear-gradient(to bottom, rgba(255, 64, 0, 0.24) 0%, rgba(255, 255, 255, 0) 40%)',
@@ -12,6 +11,7 @@ export function TransparentPricing({
   },
   onPlanSelect,
   locale,
+  brand,
 }) {
   const [inView, setInView] = useState(false)
   const sectionRef = useRef(null)
@@ -37,6 +37,8 @@ export function TransparentPricing({
 
   if (!section) return null
 
+  const labelIcon = brand === 'noor' ? '/images/icons/step-pink.svg' : '/images/icons/step-blue.svg'
+
   return (
     <section
       ref={sectionRef}
@@ -50,7 +52,7 @@ export function TransparentPricing({
           style={{'--stagger': 0}}
         >
           <div className="inline-flex items-center gap-2 mb-3 md:mb-4">
-            {labelIcon ? labelIcon : <div className="w-4 h-4 rounded-[4px] bg-[#8EBEFF]/70" />}
+            <img src={labelIcon} alt="" className="size-5" />
             <span className="text-xs sm:text-sm font-semibold text-slate-800 tracking-tight">
               {section.label}
             </span>

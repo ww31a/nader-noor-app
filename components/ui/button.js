@@ -16,6 +16,10 @@ const variants = {
     'bg-[#e7e7e7] text-black hover:bg-[var(--color-accent)] hover:text-white! active:bg-[var(--color-accent)] active:text-white! focus-visible:outline-black',
   ghost:
     'bg-transparent text-white hover:bg-[var(--color-accent)] active:bg-[var(--color-accent)] focus-visible:outline-white',
+  outlineInvert:
+    'border border-white/70 bg-transparent text-white hover:bg-white hover:text-black active:bg-white active:text-black focus-visible:outline-white',
+  outlineInvertBlack:
+    'border border-black/70 bg-transparent text-black hover:bg-black hover:text-white active:bg-black active:text-white focus-visible:outline-black',
 }
 
 const sizes = {

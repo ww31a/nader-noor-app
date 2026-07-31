@@ -15,28 +15,28 @@ const dmSans = DM_Sans({
   display: 'swap',
 })
 
-// const notoArabic = Noto_Sans_Arabic({
-//   variable: '--font-noto-arabic',
-//   subsets: ['arabic'],
-//   display: 'swap',
-// })
-
-const notoArabic = localFont({
+const notoArabic = Noto_Sans_Arabic({
   variable: '--font-noto-arabic',
+  subsets: ['arabic'],
   display: 'swap',
-  src: [
-    {
-      path: '../../public/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Medium.ttf',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Bold.ttf',
-      weight: '700',
-      style: 'normal',
-    },
-  ],
 })
+
+// const notoArabic = localFont({
+//   variable: '--font-noto-arabic',
+//   display: 'swap',
+//   src: [
+//     {
+//       path: '../../public/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Medium.ttf',
+//       weight: '500',
+//       style: 'normal',
+//     },
+//     {
+//       path: '../../public/fonts/IBM_Plex_Sans_Arabic/IBMPlexSansArabic-Bold.ttf',
+//       weight: '700',
+//       style: 'normal',
+//     },
+//   ],
+// })
 
 const pangaia = localFont({
   variable: '--font-pangaia',
@@ -76,8 +76,9 @@ export default async function LocaleLayout({children, params}) {
       dir={getDirection(locale)}
       data-brand={brand}
       className={`${dmSans.variable} ${notoArabic.variable} ${pangaia.variable} antialiased`}
+      suppressHydrationWarning
     >
-      <body>
+      <body suppressHydrationWarning>
         <QueryProvider>
           <I18nProvider locale={locale} resources={resources}>
             {children}

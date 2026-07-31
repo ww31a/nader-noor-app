@@ -110,18 +110,18 @@ html[lang="ar"] body * {
   font-weight: 400;
 }
 
-html[lang="ar"] body,
-html[lang="ar"] p,
-html[lang="ar"] li,
-html[lang="ar"] h1,
-html[lang="ar"] h2,
-html[lang="ar"] h3,
-html[lang="ar"] h4,
-html[lang="ar"] h5,
-html[lang="ar"] h6 {
-  letter-spacing: normal;
-  line-height: 1.7;
-}
+  /* html[lang="ar"] body,
+  html[lang="ar"] p,
+  html[lang="ar"] li,
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4,
+  html[lang="ar"] h5,
+  html[lang="ar"] h6 {
+    letter-spacing: normal;
+    line-height: 1.7;
+  } */
 
 button,
 input,

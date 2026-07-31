@@ -43,6 +43,7 @@
   },
   "steps": {
     "label": "بساطة وسلاسة",
+    "icon": "/images/icons/step-blue.svg",
     "title": {
       "before": "كيف",
       "accent": "يعمل نادر"
@@ -53,19 +54,19 @@
         "number": "1",
         "title": "تقييم عبر الإنترنت",
         "description": "أجب عن الأسئلة المتعلقة بتاريخك الصحي وأهدافك لإنقاص الوزن في غضون 5 دقائق فقط.",
-        "image": "/images/weightloss/step1.png"
+        "image": "/images/{brand}/weightloss/step1.png"
       },
       {
         "number": "2",
         "title": "استشارة الطبيب",
         "description": "يقوم طبيب مرخص بمراجعة ملفك الشخصي ووصف العلاج المناسب لك.",
-        "image": "/images/weightloss/step2_ar.png"
+        "image": "/images/{brand}/weightloss/step2_ar.png"
       },
       {
         "number": "3",
         "title": "توصيل سري",
         "description": "يصلك دواءك في عبوة مغلفة وبسيطة بدون أي علامات تجارية - شحن سريع ومجاني.",
-        "image": "/images/weightloss/step3.png"
+        "image": "/images/{brand}/weightloss/step3.png"
       }
     ]
   },
@@ -104,6 +105,9 @@
       "الوصول إلى مجتمع دعم حصري للأعضاء",
       "لا توجد رسوم خفية، ولا فواتير مفاجئة"
     ]
+  },
+  "doctors": {
+    "icon": "/images/icons/step-blue.svg"
   },
   "privacy": {
     "label": "نصائح بسيطة",
@@ -166,7 +170,7 @@
         "id": "medication-care",
         "name": "الدواء + الرعاية",
         "desc": "كل ما تحتاجه لإنقاص الوزن بشكل مستدام تحت إشراف طبي دقيق.",
-        "price": "$199",
+        "price": "749 ر.س",
         "period": "/شهرياً",
         "buttonText": "ابدأ الآن",
         "featuresTitle": "ما الذي تشتمل عليه الخطة",
@@ -182,7 +186,7 @@
         "id": "comprehensive-care",
         "name": "الرعاية الشاملة",
         "desc": "دعم معزز يتضمن تدريباً ومتابعة فردية 1-on-1 لتحقيق أقصى قدر من النتائج.",
-        "price": "$299",
+        "price": "1119 ر.س",
         "period": "/شهرياً",
         "buttonText": "ابدأ الآن",
         "featuresTitle": "ما الذي تشتمل عليه الخطة",

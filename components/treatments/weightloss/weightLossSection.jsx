@@ -1,9 +1,9 @@
 'use client'
 
 import React, {useEffect, useRef, useState} from 'react'
-import { Button } from '@/components/ui/button'
+import {Button} from '@/components/ui/button'
 
-export function WeightLossTreatmentsSection({ section, locale, imagePaths }) {
+export function WeightLossTreatmentsSection({section, locale, imagePaths, brand}) {
   const [activeSlide, setActiveSlide] = useState(0)
   const [inView, setInView] = useState(false)
   const carouselRef = useRef(null)
@@ -29,7 +29,10 @@ export function WeightLossTreatmentsSection({ section, locale, imagePaths }) {
 
   if (!section) return null
 
-  const { badge, titlePrefix, titleHighlight1, titleHighlight2, titleSuffix, cards } = section
+  const badgeIcon =
+    brand === 'noor' ? '/images/icons/step-orange.svg' : '/images/icons/step-blue.svg'
+
+  const {badge, titlePrefix, titleHighlight1, titleHighlight2, titleSuffix, cards} = section
 
   const cardsArray = [cards?.healthRisks, cards?.breakCycle, cards?.scienceBacked].filter(Boolean)
 
@@ -50,20 +53,16 @@ export function WeightLossTreatmentsSection({ section, locale, imagePaths }) {
         {/* Header Section */}
         <div className="mb-12 flex flex-col items-center text-center">
           <div className="mb-4 flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold">
-            <img 
-                src="/images/landing/icons/step-blue.svg" 
-                alt="" 
-                className="size-5 shrink-0" 
-              />
+            <img src={badgeIcon} alt="" className="size-5 shrink-0" />
             {badge}
           </div>
           <h2 className="max-w-4xl text-3xl font-normal tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.15]">
             {titlePrefix}{' '}
-            <span className="font-serif text-[var(--color-accent)] font-medium">
+            <span className="font-display text-[var(--color-accent)] font-medium">
               {titleHighlight1}
             </span>
             <br className="hidden sm:inline" />{' '}
-            <span className="font-serif text-[var(--color-accent)] font-medium">
+            <span className="font-display text-[var(--color-accent)] font-medium">
               {titleHighlight2}
             </span>{' '}
             {titleSuffix}
@@ -86,10 +85,7 @@ export function WeightLossTreatmentsSection({ section, locale, imagePaths }) {
               <div className="absolute inset-0 w-full h-full z-0 select-none pointer-events-none">
                 {imagePaths?.card1 ? (
                   <picture className="w-full h-full">
-                    <source
-                      media="(max-width: 768px)"
-                      srcSet={imagePaths.card1.mobile}
-                    />
+                    <source media="(max-width: 768px)" srcSet={imagePaths.card1.mobile} />
                     <img
                       src={imagePaths.card1.desktop}
                       alt={cardsArray[0].title}
@@ -109,14 +105,11 @@ export function WeightLossTreatmentsSection({ section, locale, imagePaths }) {
                 <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl leading-tight">
                   {cardsArray[0].title}
                 </h3>
-                <p className="mt-2 md:mt-4 text-xs sm:text-[13px] md:text-[14px] sm:text-[15px] leading-relaxed text-slate-700 font-medium md:text-slate-500 md:font-normal">
+                <p className="mt-2 md:mt-4 text-xs sm:text-[13px] md:text-[14px] sm:text-[15px] leading-relaxed text-slate-900 font-medium md:font-normal">
                   {cardsArray[0].description}
                 </p>
                 <div className="mt-6 md:mt-8">
-                  <Button 
-                    variant="secondary" 
-                    className="md:border-0 rounded-full"
-                  >
+                  <Button variant="secondary" className="md:border-0 rounded-full">
                     {cardsArray[0].cta}
                   </Button>
                 </div>
@@ -148,7 +141,7 @@ export function WeightLossTreatmentsSection({ section, locale, imagePaths }) {
                 <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
                   {cardsArray[1].title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-700 font-medium">
+                <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-900 font-medium">
                   {cardsArray[1].description}
                 </p>
                 <div className="mt-6">
@@ -187,7 +180,7 @@ export function WeightLossTreatmentsSection({ section, locale, imagePaths }) {
                 <h3 className="text-2xl font-bold text-slate-900 tracking-tight">
                   {cardsArray[2].title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-700 font-medium">
+                <p className="mt-2 text-xs sm:text-[13px] leading-relaxed text-slate-900 font-medium">
                   {cardsArray[2].description}
                 </p>
                 <div className="mt-6">

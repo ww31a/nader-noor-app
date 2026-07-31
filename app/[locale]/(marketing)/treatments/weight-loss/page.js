@@ -28,10 +28,13 @@ function StatCard({title, text}) {
 }
 
 export async function generateMetadata({params}) {
-  const {locale} = await params
-  const brand = await getBrand()
+  const resolvedParams = await params
+  const locale = resolvedParams.locale
+  // Priority: 1. Route params, 2. Brand resolution helper
+  const brand = resolvedParams.brand || (await getBrand())
+
   const {resources} = await getI18n(locale, brand, ['weightloss'])
-  const meta = resources[locale]['weightloss'].meta
+  const meta = resources[locale]?.weightloss?.meta || {}
 
   return {
     title: meta.title,
@@ -40,24 +43,22 @@ export async function generateMetadata({params}) {
 }
 
 export default async function WeightLossPage({params}) {
-  const {locale} = await params
-  const brand = await getBrand()
+  const resolvedParams = await params
+  const locale = resolvedParams.locale
+  // Priority: 1. Route params, 2. Brand resolution helper
+  const brand = resolvedParams.brand || (await getBrand())
 
   const {resources} = await getI18n(locale, brand, ['common', 'landing', 'footer', 'weightloss'])
 
-  const common = resources[locale].common
-  const landing = resources[locale].landing
-  const weightlossData = resources[locale]['weightloss']
-
-  // Icon path helper for brand-specific or fallback landing icons
-  const stepIcon = landing?.steps?.icon || `/images/${brand}/icons/step-blue.svg`
+  const common = resources[locale]?.common || {}
+  const landing = resources[locale]?.landing || {}
+  const weightlossData = resources[locale]?.weightloss || {}
 
   return (
     <main className="min-h-screen text-black bg-white pt-20 lg:pt-25 overflow-x-hidden">
-      <WeightLossHero section={weightlossData.weightLossHero} brand={brand} />
+      <WeightLossHero section={weightlossData.weightLossHero} brand={brand} locale={locale} />
       <TrustTrustpilotBanner section={common.trustBanner} locale={locale} brand={brand} />
       <PartnersStrip partners={common.partners} locale={locale} />
-
       <WeightLossTreatmentsSection
         section={weightlossData.WeightLossTreatments}
         locale={locale}
@@ -77,16 +78,14 @@ export default async function WeightLossPage({params}) {
           card3: `/images/${brand}/weightloss/clinical-treatment-bg.png`,
         }}
       />
-
       <HowItWorks
         locale={locale}
         brand={brand}
         steps={weightlossData.steps}
         cta={common.actions.beginAssessment}
         themeColor="var(--color-accent)"
-        customIcon={<img src={stepIcon} alt="" className="size-5" />}
+        customIcon={<img src={weightlossData.steps.icon} alt="" className="size-5" />}
       />
-
       <TreatmentOptions
         section={weightlossData.treatmentOptions}
         brand={brand}
@@ -126,14 +125,12 @@ export default async function WeightLossPage({params}) {
           </div>
         }
       />
-
       <MeetDoctors
         section={common.doctors}
         locale={locale}
         brand={brand}
-        icon={<img src={common?.doctors?.icon || stepIcon} alt="" className="size-5" />}
+        icon={<img src={weightlossData?.doctors?.icon} alt="" className="size-5" />}
       />
-
       <PrivacySection
         section={weightlossData.privacy}
         brand={brand}
@@ -147,66 +144,27 @@ export default async function WeightLossPage({params}) {
           </div>
         }
       />
-
       <WeightLossTestimonials
         section={weightlossData.testimonials}
         brand={brand}
-        renderSliderImages={[
-          <React.Fragment key="slide-fatima">
-            <div className="relative h-full w-full rounded-2xl overflow-hidden bg-slate-50">
-              <img
-                src={`/images/${brand}/testimonial.png`}
-                alt="Before"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="relative h-full w-full rounded-2xl overflow-hidden bg-slate-50">
-              <img
-                src={`/images/${brand}/testimonial1.png`}
-                alt="After"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </React.Fragment>,
-          <React.Fragment key="slide-tariq">
-            <div className="relative h-full w-full rounded-2xl overflow-hidden bg-slate-50">
-              <img
-                src={`/images/${brand}/testimonial.png`}
-                alt="Before"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="relative h-full w-full rounded-2xl overflow-hidden bg-slate-50">
-              <img
-                src={`/images/${brand}/testimonial1.png`}
-                alt="After"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </React.Fragment>,
-          <React.Fragment key="slide-aisha">
-            <div className="relative h-full w-full rounded-2xl overflow-hidden bg-slate-50">
-              <img
-                src={`/images/${brand}/testimonial.png`}
-                alt="Before"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="relative h-full w-full rounded-2xl overflow-hidden bg-slate-50">
-              <img
-                src={`/images/${brand}/testimonial1.png`}
-                alt="After"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </React.Fragment>,
+        slides={[
+          {
+            before: `/images/${brand}/testimonial.png`,
+            after: `/images/${brand}/testimonial1.png`,
+          },
+          {
+            before: `/images/${brand}/testimonial.png`,
+            after: `/images/${brand}/testimonial1.png`,
+          },
+          {
+            before: `/images/${brand}/testimonial.png`,
+            after: `/images/${brand}/testimonial1.png`,
+          },
         ]}
       />
-
       <TransparentPricing
         section={weightlossData.pricing}
         brand={brand}
-        labelIcon={<img src={stepIcon} alt="" className="size-5" />}
         accentColorClass="text-[var(--color-accent)]"
         cardGradients={{
           cardOne:
@@ -216,19 +174,17 @@ export default async function WeightLossPage({params}) {
         }}
         checkoutBaseUrl="/checkout"
       />
-
       <FAQSection
         section={common.faqs}
+        badgeIcon={common.faqs.icon}
         locale={locale}
         brand={brand}
-        badgeIcon={common?.faqs?.icon || stepIcon}
       />
 
       <LeadMagnetCTA
         section={weightlossData.leadMagnet}
         locale={locale}
         brand={brand}
-        labelIcon={<img src={stepIcon} alt="" className="size-5" />}
         accentColorClass="text-[var(--color-accent)]"
         renderImage={
           <img

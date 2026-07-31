@@ -7,6 +7,7 @@ import {Button} from '@/components/ui/button'
 import {localizedPath, stripLocale} from '@/lib/i18n/routing'
 import {localeNames} from '@/lib/i18n/settings'
 import {MdLanguage} from 'react-icons/md'
+import {cn} from '@/lib/utils'
 
 function TrustIcon({icon, isSubpage}) {
   if (!icon) {
@@ -63,7 +64,7 @@ function LanguageSwitcher({locale, isSubpage = false, variant}) {
   return (
     <Button
       href={dynamicTargetUrl}
-      variant={variant || (isSubpage ? 'outlineblack' : 'outline')}
+      variant={variant || (isSubpage ? 'outlineInvertBlack' : 'outlineInvert')}
       size="sm"
       className="[direction:ltr]"
     >

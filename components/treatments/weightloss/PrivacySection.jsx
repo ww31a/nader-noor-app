@@ -2,10 +2,12 @@
 
 import React, {useEffect, useRef, useState} from 'react'
 
-export function PrivacySection({section, renderMedia, locale}) {
+export function PrivacySection({section, renderMedia, locale, brand}) {
   const [inView, setInView] = useState(false)
   const sectionRef = useRef(null)
   const isRtl = locale === 'ar'
+
+  const icon = brand === 'noor' ? '/images/icons/step-pink.svg' : '/images/icons/step-blue.svg'
 
   useEffect(() => {
     const el = sectionRef.current
@@ -46,7 +48,7 @@ export function PrivacySection({section, renderMedia, locale}) {
           >
             {/* Top Label Tag */}
             <div className="inline-flex items-center gap-2 mb-5">
-              <img src="/images/landing/icons/step-blue.svg" alt="" className="size-5" />
+              <img src={icon} alt="" className="size-5" />
               <span className="text-xs sm:text-sm font-semibold text-slate-800 tracking-normal">
                 {section.label}
               </span>
@@ -58,7 +60,7 @@ export function PrivacySection({section, renderMedia, locale}) {
               <span className="font-display font-medium text-[var(--color-accent)]">
                 {section.title?.accent}
               </span>{' '}
-              <span className="font-sans">{section.title?.after}</span>
+              <span className="font-normal">{section.title?.after}</span>
             </h2>
 
             {/* Subtext Description */}
