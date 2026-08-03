@@ -160,6 +160,7 @@
   },
   "pricing": {
     "label": "الأسعار",
+    "icon": "/images/icons/step-red.svg",
     "title": {
       "before": "أسعار شفافة،",
       "accent": "بدون مفاجآت"

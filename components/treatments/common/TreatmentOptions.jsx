@@ -1,4 +1,5 @@
 'use client'
+
 import React, {useEffect, useState} from 'react'
 
 function SegmentedBar({activeIndex, themeColor}) {
@@ -17,24 +18,44 @@ function SegmentedBar({activeIndex, themeColor}) {
   )
 }
 
-function StatBadge({badge, themeColor}) {
+function StatBadge({badge, index, brand = 'nader', themeColor}) {
   if (!badge) return null
-  const bg = badge.bg ?? `${themeColor}15`
-  const valueColor = badge.valueColor ?? themeColor
-  const labelColor = badge.labelColor ?? '#64748b'
+
+  // Determine dynamic icon path based on index
+  const iconSrc =
+    index === 0
+      ? `/images/${brand}/sexualhealth/arrow.svg`
+      : index === 1
+        ? `/images/icons/watch.svg`
+        : index === 2
+          ? `/images/${brand}/sexualhealth/graph.svg`
+          : badge.icon
+
+  // Calculate explicit background color based on brand and index
+  const getBadgeBg = () => {
+    if (index === 1) {
+      // Middle card explicit brand color fallback if CSS variable isn't active
+      return brand === 'noor' ? 'var(--color-accent)' : 'var(--color-accent)'
+    }
+    return brand === 'noor' ? '#FFDFD0' : '#BFDEEE'
+  }
+
+  const bg = getBadgeBg()
+  const valueColor = badge.valueColor ?? '#0F172A'
+  const labelColor = badge.labelColor ?? '#475569'
 
   return (
     <div
-      className="inline-flex items-center gap-2 rounded-xl px-4 py-1.5 border border-white/60 shadow-sm backdrop-blur-md"
+      className="inline-flex items-center gap-3 rounded-[20px] px-5 py-2.5 border border-white/60 shadow-sm backdrop-blur-md transition-transform duration-300"
       style={{backgroundColor: bg}}
     >
-      {badge.icon && <span className="text-base">{badge.icon}</span>}
+      {iconSrc && <img src={iconSrc} alt="" className="w-5 h-5 object-contain shrink-0" />}
       <div className="flex flex-col leading-tight text-left">
-        <span className="text-xs font-bold" style={{color: valueColor}}>
+        <span className="text-base font-bold tracking-tight" style={{color: valueColor}}>
           {badge.value}
         </span>
         <span
-          className="text-[8px] uppercase tracking-wider font-semibold"
+          className="text-[10px] uppercase tracking-wider font-semibold mt-0.5"
           style={{color: labelColor}}
         >
           {badge.label}
@@ -44,7 +65,7 @@ function StatBadge({badge, themeColor}) {
   )
 }
 
-function DefaultCard({item, index, themeColor, imageConfig, showBar = true}) {
+function DefaultCard({item, index, brand, themeColor, imageConfig, showBar = true}) {
   const config = imageConfig?.[index] || {}
   const isFullBleed = config.variant === 'fullbleed'
 
@@ -76,7 +97,12 @@ function DefaultCard({item, index, themeColor, imageConfig, showBar = true}) {
         {showBar && <SegmentedBar activeIndex={index} themeColor={themeColor} />}
         {item.badge && (
           <div className="w-full flex justify-center mt-0.5">
-            <StatBadge badge={item.badge} themeColor={item.badge.color ?? themeColor} />
+            <StatBadge
+              badge={item.badge}
+              index={index}
+              brand={brand}
+              themeColor={item.badge.color ?? themeColor}
+            />
           </div>
         )}
       </div>
@@ -96,6 +122,7 @@ function DefaultCard({item, index, themeColor, imageConfig, showBar = true}) {
 
 export function TreatmentOptions({
   section,
+  brand = 'nader',
   themeColor = '#56A2CD',
   colorStops,
   gradientDirection,
@@ -121,8 +148,6 @@ export function TreatmentOptions({
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          // wait a frame so the initial opacity:0 state actually paints
-          // before we flip to in-view, otherwise the transition has nothing to animate from
           requestAnimationFrame(() => {
             requestAnimationFrame(() => setInView(true))
           })
@@ -180,6 +205,7 @@ export function TreatmentOptions({
               <DefaultCard
                 item={item}
                 index={index}
+                brand={brand}
                 themeColor={themeColor}
                 imageConfig={imageConfig}
                 showBar={showBar}

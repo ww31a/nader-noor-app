@@ -37,8 +37,6 @@ export function TransparentPricing({
 
   if (!section) return null
 
-  const labelIcon = brand === 'noor' ? '/images/icons/step-pink.svg' : '/images/icons/step-blue.svg'
-
   return (
     <section
       ref={sectionRef}
@@ -52,7 +50,7 @@ export function TransparentPricing({
           style={{'--stagger': 0}}
         >
           <div className="inline-flex items-center gap-2 mb-3 md:mb-4">
-            <img src={labelIcon} alt="" className="size-5" />
+            <img src={section.icon} alt="" className="size-5" />
             <span className="text-xs sm:text-sm font-semibold text-slate-800 tracking-tight">
               {section.label}
             </span>

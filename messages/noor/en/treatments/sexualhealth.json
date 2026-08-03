@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "title": "Sexual Health & Personalized Wellness Plans | noor",
+    "description": "Access discreet, clinical solutions and doctor-prescribed sexual health treatments custom-tailored by licensed medical specialists to fit your life."
+  },
+  "hero": {
+    "badge": "Trusted by 300,000+ Users",
+    "title": {
+      "before": "We'll support you to look after your",
+      "accent": "sexual health."
+    },
+    "description": "At noor, we offer personalized care to address your unique needs and improve your well-being.",
+    "bullets": [
+      "Solutions for various sexual health needs",
+      "Discreet, effective treatments prescribed by licensed physicians",
+      "Find the right treatment for you"
+    ],
+    "cta": "Is treatment right for me?"
+  },
+  "treatmentsSection": {
+    "badge": "Sexual Wellness",
+    "title": {
+      "accent": "Access discreet,",
+      "regular": "doctor-approved solutions for your unique needs"
+    },
+    "cards": {
+      "pe": {
+        "title": "Premature Ejaculation",
+        "description": "Take control and enhance your sexual performance.",
+        "cta": "Check Eligibility"
+      },
+      "pa": {
+        "title": "Performance Anxiety",
+        "description": "Alleviate anxiety and improve your sexual experiences.",
+        "cta": "See If You Qualify"
+      },
+      "ed": {
+        "title": "Erectile Dysfunction",
+        "description": "Personalized, effective solutions for ED.",
+        "cta": "Check Eligibility",
+        "metricTitle": "Success Rate",
+        "metricVal": "92.1%",
+        "metricSub": "Treatment Effectiveness"
+      }
+    }
+  },
+  "steps": {
+    "label": "Easy and Intuitive",
+    "icon": "/images/icons/step-orange.svg",
+    "title": {
+      "before": "How",
+      "accent": "noor works"
+    },
+    "items": [
+      {
+        "number": 1,
+        "title": "Complete Assessment",
+        "description": "Answer a few quick questions. It's fast, easy, and totally confidential.",
+        "image": "/images/{brand}/sexualhealth/step1.png"
+      },
+      {
+        "number": 2,
+        "title": "Virtual Consultation",
+        "description": "A licensed doctor will review your info and create a custom treatment plan.",
+        "image": "/images/{brand}/weightloss/step2.png"
+      },
+      {
+        "number": 3,
+        "title": "Delivered to Your Door",
+        "description": "Your order ships directly to you in discreet packaging. Shipping is always free.",
+        "image": "/images/{brand}/sexualhealth/step3.png"
+      }
+    ]
+  },
+  "treatmentOptions": {
+    "title": {
+      "accent": "Doctor-approved",
+      "after": "treatment options"
+    },
+    "items": [
+      {
+        "title": "Tadalafil (Generic Cialis)",
+        "description": "A daily oral medication to help you achieve and maintain an erection.",
+        "badge": {
+          "value": "36 hours",
+          "label": "Long-lasting effect",
+          "icon": "↑",
+          "bg": "#BFDEEE",
+          "valueColor": "#1e3a5f",
+          "labelColor": "#3d5a75"
+        }
+      },
+      {
+        "title": "Sildenafil (Generic Viagra)",
+        "description": "An on-demand oral medication that helps increase blood flow for a firmer erection.",
+        "badge": {
+          "value": "30–60 min",
+          "label": "Fast Onset",
+          "icon": "⏱",
+          "bg": "#7396C8",
+          "valueColor": "#FFFFFF",
+          "labelColor": "#E5EDF7"
+        }
+      },
+      {
+        "title": "Clomipramine",
+        "description": "A daily oral medication that helps delay ejaculation, allowing for longer-lasting encounters.",
+        "badge": {
+          "value": "2–3× longer",
+          "label": "Better Control",
+          "icon": "📊",
+          "bg": "#FFDFD0",
+          "valueColor": "#7c3a20",
+          "labelColor": "#a8593a"
+        }
+      }
+    ]
+  },
+  "privacyBlock": {
+    "label": "Simple tips",
+    "titleBefore": "Your",
+    "titleAccent": "business",
+    "titleAfter": "is nobody else's",
+    "description": "We respect your privacy. All medications are shipped directly to your door in plain, unbranded packaging. No logos, no awkward pharmacy visits.",
+    "overlayText": "Feel better",
+    "items": [
+      {
+        "number": "1",
+        "title": "Unbranded Packaging",
+        "description": "Completely plain boxes, inside and out."
+      },
+      {
+        "number": "2",
+        "title": "Free Expedited Shipping",
+        "description": "Fast, reliable delivery straight from our pharmacy."
+      }
+    ]
+  },
+  "expertGuidanceBlock": {
+    "label": "Expert guidance",
+    "title": "All the support you need, right here.",
+    "description": "Your membership includes much more than just prescriptions. We offer full, ongoing support to help you reach your goals safely and effectively.",
+    "features": [
+      "Discreet prescription delivery",
+      "Ongoing messaging with licensed physicians",
+      "Continuous symptom monitoring and treatment adjustments",
+      "Customized wellness and lifestyle recommendations",
+      "Private support and guidance",
+      "Transparent pricing, no unexpected charges"
+    ]
+  },
+  "pricing": {
+    "label": "Pricing",
+    "icon": "/images/icons/step-orange.svg",
+    "title": {
+      "before": "Transparent pricing,",
+      "accent": "no surprises"
+    },
+    "sub": "Choose the plan that fits your goals. Medication costs are included in your monthly subscription.",
+    "plans": [
+      {
+        "id": "medication-care",
+        "name": "Medication + Care",
+        "desc": "Everything you need for sexual wellness under doctor oversight.",
+        "price": "SAR 749",
+        "period": "/month",
+        "buttonText": "Get Started",
+        "featuresTitle": "What's Included",
+        "features": [
+          "Clinically proven medication",
+          "Unlimited doctor messaging",
+          "Discreet monthly delivery",
+          "Progress tracking tools",
+          "Cancel anytime"
+        ]
+      },
+      {
+        "id": "comprehensive-care",
+        "name": "Comprehensive Care",
+        "desc": "Enhanced support including 1-on-1 coaching for maximum results.",
+        "price": "SAR 1119",
+        "period": "/month",
+        "buttonText": "Get Started",
+        "featuresTitle": "What's Included",
+        "features": [
+          "Everything in Medication + Care",
+          "Bi-weekly wellness consultations",
+          "Personalized health plans",
+          "Lifestyle and performance guidance",
+          "Priority support"
+        ]
+      }
+    ]
+  },
+  "faqSection": {
+    "label": "FAQs",
+    "title": {
+      "before": "Frequently Asked",
+      "accent": "Questions"
+    },
+    "categories": [
+      {
+        "id": "sexual-wellness",
+        "name": "Sexual Wellness",
+        "items": [
+          {
+            "question": "What is the difference between Tadalafil and Sildenafil?",
+            "answer": "Sildenafil is an on-demand treatment taken about 30–60 minutes before sexual activity and lasts for around 4–6 hours. Tadalafil can be taken daily or on-demand and remains effective for up to 36 hours."
+          },
+          {
+            "question": "Do I need a prescription for ED medication?",
+            "answer": "Yes. A licensed physician must evaluate your health assessment to issue a prescription safely. Our online consultation process makes this simple and convenient."
+          },
+          {
+            "question": "How quickly will I see results?",
+            "answer": "Most erectile dysfunction treatments start working within 30 to 60 minutes after taking the dose, depending on whether you take it with meals and the specific medication prescribed."
+          }
+        ]
+      },
+      {
+        "id": "online-visits",
+        "name": "Online Visits",
+        "items": [
+          {
+            "question": "How does the virtual consultation work?",
+            "answer": "You complete a quick digital medical assessment detailing your health profile and needs. A licensed medical practitioner reviews your data and formulates a prescription if appropriate."
+          },
+          {
+            "question": "Is my medical information kept confidential?",
+            "answer": "Yes. Your privacy is paramount. All medical data is fully encrypted and handled in strict compliance with healthcare privacy regulations."
+          }
+        ]
+      },
+      {
+        "id": "shipping",
+        "name": "Shipping & Discretion",
+        "items": [
+          {
+            "question": "Is the packaging discreet?",
+            "answer": "Yes. All treatments arrive in completely plain, unbranded packaging with no logos or indications of the contents inside."
+          },
+          {
+            "question": "How long does shipping take?",
+            "answer": "Once approved by a physician, your treatment is filled and dispatched straight to your door with free expedited shipping (typically 2-4 business days)."
+          }
+        ]
+      }
+    ],
+    "more": {
+      "text": "Have more questions? We’ve got answers.",
+      "cta": "See all FAQs"
+    }
+  },
+  "ctaSection": {
+    "label": "Simple tips",
+    "title": {
+      "normal": "Ready to rewrite your ",
+      "accent": "health story?"
+    },
+    "description": "Take the 5-minute assessment today to find out if you qualify for our doctor-prescribed sexual health program. No commitment required.",
+    "buttonText": "Start your free assessment",
+    "tabs": ["Rediscover Intimacy", "Enhance Your Sexual Vitality"]
+  }
+}

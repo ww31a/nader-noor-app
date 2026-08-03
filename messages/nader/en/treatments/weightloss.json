@@ -106,9 +106,6 @@
       "No hidden fees, no surprise bills"
     ]
   },
-  "doctors": {
-    "icon": "/images/icons/step-blue.svg"
-  },
   "privacy": {
     "label": "Simple tips",
     "title": {
@@ -139,7 +136,7 @@
     },
     "items": [
       {
-        "name": "Mehmood Al-Zahrani",
+        "name": "Shahid Salman",
         "meta": "Achieved results in 3 months",
         "text": "I've struggled with my weight for years, but nader has been a game-changer. It's not just about the numbers on the scale; it's about feeling healthier and more energetic. The support from the nader team has been incredible, making this journey feel manageable and sustainable. Highly recommend!",
         "rating": 5
@@ -151,15 +148,19 @@
         "rating": 5
       },
       {
-        "name": "Saad Rehman",
+        "name": "Hamad Al-rashid",
         "meta": "Achieved results in 6 months",
         "text": "What I appreciate most is the medical supervision and direct communication channel. It eliminates all guesswork. It feels custom-tailored to my metabolic rhythm rather than a generic template.",
         "rating": 5
       }
     ]
   },
+  "doctors": {
+    "icon": "/images/icons/step-blue.svg"
+  },
   "pricing": {
     "label": "Pricing",
+    "icon": "/images/icons/step-blue.svg",
     "title": {
       "before": "Transparent pricing,",
       "accent": "no surprises"

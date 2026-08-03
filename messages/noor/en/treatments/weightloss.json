@@ -160,6 +160,7 @@
   },
   "pricing": {
     "label": "Pricing",
+    "icon": "/images/icons/step-red.svg",
     "title": {
       "before": "Transparent pricing,",
       "accent": "no surprises"
